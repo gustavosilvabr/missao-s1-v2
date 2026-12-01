@@ -18,7 +18,7 @@ export function ExamSetupPage() {
   const [modelId, setModelId] = useState('');
   const isFixedCfcGeneral = slug === 'cfc-geral';
   const isCfcSpecial = slug === 'cfc-geral' || slug === 'cfc-questoes-referencia';
-  const visibleSizes = isFixedCfcGeneral ? [40] : slug === 'cfc-questoes-referencia' ? [10] : sizes;
+  const visibleSizes = isFixedCfcGeneral ? [40] : slug === 'cfc-questoes-referencia' ? [10, 15] : sizes;
   const [questionCount, setQuestionCount] = useState(isFixedCfcGeneral ? 40 : 10);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
