@@ -104,6 +104,7 @@ begin
   returning * into v_attempt;
 
   if p_question_count in (10, 15)
+     and v_model.model_number between 1 and 3
      and v_subject_slug in (
        'campo-tecnico-aap',
        'etica-profissional-militar',
