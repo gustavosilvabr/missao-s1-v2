@@ -46,6 +46,7 @@ export type AttemptReview = {
     selected_option: string | null;
     correct_option: string;
     is_correct: boolean;
+  is_unanswered?: boolean;
     explanation: string;
     source_document: string;
     source_page: number;
