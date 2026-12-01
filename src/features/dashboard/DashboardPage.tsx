@@ -1,16 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import { ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, Medal, RadioTower, ShieldCheck, Target, Trophy } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Clock3, Medal, RadioTower, ShieldCheck, Target, Trophy } from 'lucide-react';
 import { supabase } from '../../lib/supabase/client';
 import { useAuth } from '../auth/AuthProvider';
 import type { Subject, PresenceMember } from '../../types/app';
-
-const studyExams = [
-  { slug: 'etica-profissional-militar', title: 'Ética Profissional Militar', source: 'Apostila CESD · 2024', detail: 'DICA, princípios humanitários, Convenções de Genebra, Haia e Tribunal Penal Internacional.', code: 'PDF 01' },
-  { slug: 'higiene-seguranca-trabalho', title: 'Higiene e Segurança do Trabalho', source: 'Apostila CESD · 2024', detail: 'Acidentes, riscos ocupacionais, prevenção, EPC, EPI e segurança no ambiente de trabalho.', code: 'PDF 02' },
-  { slug: 'legislacao-militar-doutrina', title: 'Legislação Militar e Doutrina', source: 'Apostila CESD · 2024', detail: 'Profissão militar, Estatuto dos Militares, valores, deveres e regulamentos.', code: 'PDF 03' },
-  { slug: 'campo-tecnico-aap', title: 'Campo Técnico AAP', source: 'Apostila de Apoio · 2026', detail: 'Conhecimentos de apoio operacional, logística, manutenção e serviços de suporte.', code: 'PDF 06' },
-];
 
 const trackGroups = [
   { track: 'CFC' as const, label: 'CFC · AVALIAÇÃO', shortLabel: 'CFC — Prova geral', title: 'Provas no padrão CFC', description: 'Questões de referência da prova fotografada e simulado geral com 40 questões em 2 horas.' },
@@ -57,9 +50,9 @@ export function DashboardPage() {
         <a href="#materias" className="button button-primary hero-cta">Ver matérias <ArrowRight size={17} /></a>
       </div>
       <div className="hero-info-card">
-        <span className="hero-info-kicker">ROTEIRO DE ESTUDO</span>
-        <strong>Estudar → praticar → revisar</strong>
-        <p>Conclua a apostila antes de iniciar o respectivo simulado pós-estudo.</p>
+        <span className="hero-info-kicker">CENTRAL DE SIMULADOS</span>
+        <strong>Escolha a prova e pratique</strong>
+        <p>Treine por matéria ou faça uma avaliação geral com correção comentada.</p>
         <div className="hero-info-footer"><CheckCircle2 size={16} /> Respostas e desempenho salvos</div>
       </div>
     </section>
@@ -104,29 +97,14 @@ export function DashboardPage() {
       })}
     </section>
 
-    <section className="content-section study-section" id="apostilas">
-      <div className="section-heading">
-        <div><span className="section-index">02 / REVISÃO PÓS-ESTUDO</span><h2>Uma prova para cada apostila</h2><p>Terminou de estudar o PDF? Abra a avaliação específica daquele material.</p></div>
-        <span className="section-counter">04 APOSTILAS</span>
-      </div>
-      <div className="study-grid">
-        {studyExams.map((exam, index) => <Link className="study-card" key={exam.slug} to={`/apostilas/${exam.slug}`}>
-          <div className="study-card-top"><span>{exam.code}</span><span className="study-card-index">REVISÃO 0{index + 1}</span></div>
-          <div className="study-card-copy"><small>{exam.source}</small><h3>{exam.title}</h3><p>{exam.detail}</p></div>
-          <div className="study-card-bottom"><span>Iniciar avaliação pós-estudo</span><ArrowRight size={17} /></div>
-        </Link>)}
-      </div>
-      <div className="study-note"><FileText size={16} /><span>As questões são autorais, baseadas nas apostilas e identificadas com fonte e página quando disponíveis. O complemento AAP 2026 usa tópicos correlatos do PPC CFSD 2026; esse documento não é o caderno de prova do CFC.</span></div>
-    </section>
-
     <section className="lower-grid">
       <div className="ranking-preview panel-card">
-        <div className="panel-heading"><div><span className="section-index">03 / DESEMPENHO</span><h3>Rankings por matéria</h3></div><Trophy size={20} /></div>
+        <div className="panel-heading"><div><span className="section-index">02 / DESEMPENHO</span><h3>Rankings por matéria</h3></div><Trophy size={20} /></div>
         <p>Compare o total de acertos registrados em cada disciplina.</p>
         <div className="ranking-links">{subjects.map((subject) => <Link key={subject.id} to={`/ranking/${subject.slug}`}><span>{subject.title}</span><ArrowRight size={16} /></Link>)}</div>
       </div>
       <div className="online-preview panel-card">
-        <div className="panel-heading"><div><span className="section-index">04 / PRESENÇA</span><h3>Alunos conectados</h3></div><span className="presence-count"><i />{online.length}</span></div>
+        <div className="panel-heading"><div><span className="section-index">03 / PRESENÇA</span><h3>Alunos conectados</h3></div><span className="presence-count"><i />{online.length}</span></div>
         <p>Participantes presentes na plataforma neste momento.</p>
         <div className="online-list">{online.slice(0, 6).map((member: PresenceMember) => <div className="online-member" key={member.user_id}><span className="avatar avatar-small">{member.display_name.slice(0, 1).toUpperCase()}</span><strong>{member.display_name}</strong><small>ONLINE</small></div>)}{online.length === 0 && <div className="no-online">Você aparecerá aqui enquanto estiver conectado.</div>}</div>
       </div>
