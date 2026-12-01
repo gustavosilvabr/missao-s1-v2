@@ -65,7 +65,7 @@ export function DashboardPage() {
     </section>
 
     <section className="content-section" id="materias">
-      {[
+      {loading ? <div className="page-loading">Carregando matérias…</div> : [
         { track: 'CESD', label: 'CESD · CAMPO GERAL', title: 'Matérias do CESD', description: 'Conteúdo geral dos três PDFs de formação militar e segurança do trabalho.' },
         { track: 'AAP', label: 'AAP · CAMPO TÉCNICO', title: 'Especialidade de Apoio — AAP', description: 'Simulados separados por submatéria da apostila técnica de 48 páginas.' },
         { track: 'CFC', label: 'CFC · AVALIAÇÃO', title: 'Provas no padrão CFC', description: 'Questões de referência da prova fotografada e simulado geral com 40 questões em 2 horas.' },
