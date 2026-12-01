@@ -80,9 +80,9 @@ docs/
 
 ## Fluxo de simulado
 1. O aluno entra na conta e escolhe a matéria.
-2. Pode escolher os simulados gerais (Modelos 1, 2 ou 3) ou acessar a seção pós-estudo para realizar a avaliação dedicada ao PDF daquela matéria.
+2. Escolhe a matéria e seleciona um dos simulados gerais disponíveis (Modelos 1, 2 ou 3).
 3. Escolhe a quantidade disponível (10, 15, 20, 30 ou 40 questões; só habilitada quando publicada a quantidade solicitada).
-4. Cada modelo tem uma lista ordenada e publicada no banco. Para a mesma combinação de matéria, modelo, versão e quantidade, todos recebem exatamente as mesmas questões na mesma ordem. Os modelos internos 90 são exclusivos de pós-estudo, um para cada PDF.
+4. Cada modelo mantém seu banco publicado. Nos simulados gerais de 10 e 15 questões, o servidor monta uma seleção aleatória equilibrada pelas áreas de conteúdo e grava a ordem na tentativa; nos demais tamanhos e nos simulados por assunto, usa-se a sequência publicada.
 4. O banco cria a tentativa e grava o horário inicial e a duração. O cronômetro visual é uma representação do prazo do servidor, não a autoridade final.
 5. Cada alternativa é salva por RPC, que verifica usuário, tentativa, questão e prazo.
 6. Ao finalizar, o servidor consulta o gabarito privado, calcula os acertos e grava o resultado.
@@ -90,11 +90,11 @@ docs/
 8. O resultado apresenta ranking de quem realizou a mesma matéria/modelo/versão/quantidade.
 
 ## Consistência dos modelos
-- Não sortear perguntas durante o início de uma tentativa.
-- A ordem fica persistida em `exam_model_questions.position`.
-- A prova de 10 questões usa as posições 1–10; a de 15 usa 1–15, e assim por diante.
+- Nos simulados gerais, provas de 10 e 15 questões usam amostragem aleatória estratificada por área de conteúdo. Cada área disponível recebe pelo menos uma questão; as vagas restantes são distribuídas proporcionalmente ao tamanho dos grupos.
+- A seleção de cada tentativa é persistida em `attempt_answers.position`. A tela da prova e a revisão consultam essa seleção, sem voltar às primeiras posições do modelo.
+- Nos tamanhos 20, 30 e 40 e nos simulados por assunto, permanece a ordem publicada em `exam_model_questions.position`.
 - Depois de publicar um modelo, não substituir suas questões. Para corrigir ou atualizar, criar nova versão.
-- Assim, os resultados antigos continuam comparáveis e reproduzíveis.
+- As tentativas antigas preservam as questões e a ordem originalmente registradas.
 
 ## Rankings
 - **Ranking por matéria:** soma de acertos das tentativas finalizadas naquela matéria, com aproveitamento percentual como desempate.

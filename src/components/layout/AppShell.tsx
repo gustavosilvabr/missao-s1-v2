@@ -1,3 +1,4 @@
+import ExamDrawer from "./ExamDrawer";
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { BookOpenCheck, LogOut, Moon, RadioTower, Shield, Sun, UserRound } from 'lucide-react';
@@ -32,6 +33,7 @@ export function AppShell() {
   }
 
   return <div className="app-frame">
+      <ExamDrawer />
     <aside className="sidebar">
       <Brand />
       <div className="sidebar-rule" />

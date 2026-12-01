@@ -4,6 +4,7 @@ export type Subject = {
   title: string;
   description: string;
   sort_order: number;
+  track: 'CESD' | 'AAP' | 'CFC';
 };
 
 export type ExamModel = {

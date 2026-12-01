@@ -26,11 +26,10 @@ export async function loadExam(attemptId: string) {
   if (attemptError) throw attemptError;
 
   const { data: rows, error: questionsError } = await client
-    .from('exam_model_questions')
+    .from('attempt_answers')
     .select('position, questions!inner(id, topic, statement, question_options(option_key, option_text))')
-    .eq('exam_model_id', attempt.exam_model_id)
-    .order('position', { ascending: true })
-    .limit(attempt.question_count);
+    .eq('attempt_id', attempt.id)
+    .order('position', { ascending: true });
   if (questionsError) throw questionsError;
 
   const questions: ExamQuestion[] = (rows ?? []).map((row: any) => ({
