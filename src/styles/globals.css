@@ -435,3 +435,35 @@ h1, h2, h3, strong { letter-spacing: -.02em; }
   .track-tabs { grid-template-columns: 1fr; gap: 8px; }
   .track-tab { padding: 11px 13px; }
 }
+
+
+/* Exam drawer */
+.exam-drawer-trigger{position:fixed;right:22px;top:86px;z-index:70;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(248,125,11,.45);border-radius:999px;background:var(--card, #202020);color:var(--foreground, #fff);padding:11px 16px;font:600 13px/1 inherit;box-shadow:0 8px 28px rgba(0,0,0,.18);cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.exam-drawer-trigger:hover{transform:translateY(-1px);border-color:#f87d0b;background:rgba(248,125,11,.12)}
+.exam-drawer-trigger svg{color:#f87d0b}
+.exam-drawer-layer{position:fixed;inset:0;z-index:120}
+.exam-drawer-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(7,10,14,.62);backdrop-filter:blur(3px);cursor:pointer}
+.exam-drawer-panel{position:absolute;top:0;right:0;display:flex;flex-direction:column;width:min(460px,100%);height:100dvh;background:var(--background,#161616);color:var(--foreground,#f5f5f5);border-left:1px solid var(--border,rgba(255,255,255,.1));box-shadow:-24px 0 70px rgba(0,0,0,.3);animation:examDrawerIn .22s ease-out}
+@keyframes examDrawerIn{from{transform:translateX(24px);opacity:.6}to{transform:translateX(0);opacity:1}}
+.exam-drawer-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 24px 20px;border-bottom:1px solid var(--border,rgba(255,255,255,.1))}
+.exam-drawer-heading{display:flex;align-items:flex-start;gap:14px}
+.exam-drawer-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:rgba(248,125,11,.14);color:#f87d0b}
+.exam-drawer-eyebrow{margin:0 0 4px;color:#f87d0b;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.exam-drawer-heading h2{margin:0;font-size:21px;line-height:1.2;font-weight:750}
+.exam-drawer-heading p:last-child{margin:6px 0 0;color:var(--muted-foreground,#9b9b9b);font-size:12px;line-height:1.5}
+.exam-drawer-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+.exam-drawer-search{display:flex;align-items:center;gap:10px;margin:18px 24px 8px;padding:0 13px;height:42px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:11px;color:var(--muted-foreground,#999)}
+.exam-drawer-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:13px}
+.exam-drawer-content{flex:1;overflow-y:auto;padding:10px 24px 22px}
+.exam-drawer-state{padding:22px 0;color:var(--muted-foreground,#999);font-size:13px}
+.exam-drawer-section{padding:16px 0;border-bottom:1px solid var(--border,rgba(255,255,255,.09))}
+.exam-drawer-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.exam-drawer-section-head h3{margin:0;font-size:14px;font-weight:750}
+.exam-drawer-section-head p{margin:4px 0 0;color:var(--muted-foreground,#999);font-size:11px;line-height:1.4}
+.exam-drawer-section-head>span{display:grid;place-items:center;min-width:27px;height:27px;padding:0 7px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--muted-foreground,#aaa);font-size:11px;font-weight:700}
+.exam-drawer-links{display:grid;gap:5px}
+.exam-drawer-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid transparent;border-radius:9px;color:inherit;text-decoration:none;font-size:12px;line-height:1.4;transition:background .16s ease,border-color .16s ease}
+.exam-drawer-link:hover{background:rgba(248,125,11,.09);border-color:rgba(248,125,11,.22)}
+.exam-drawer-link svg{flex:0 0 auto;color:#f87d0b}
+.exam-drawer-footer{padding:15px 24px;border-top:1px solid var(--border,rgba(255,255,255,.1));color:var(--muted-foreground,#999);font-size:11px;line-height:1.5}
+@media(max-width:640px){.exam-drawer-trigger{top:auto;right:16px;bottom:18px;padding:12px 15px;box-shadow:0 8px 24px rgba(0,0,0,.3)}.exam-drawer-header{padding:20px 18px 16px}.exam-drawer-search{margin:14px 18px 6px}.exam-drawer-content{padding-left:18px;padding-right:18px}.exam-drawer-footer{padding-left:18px;padding-right:18px}}
