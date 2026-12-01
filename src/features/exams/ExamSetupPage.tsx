@@ -31,7 +31,12 @@ export function ExamSetupPage() {
       modelQuery = postStudyMode ? modelQuery.eq('model_number', 90) : modelQuery.in('model_number', [1, 2, 3]);
       const { data: modelData } = await modelQuery.order('model_number');
       if (!active) return;
-      const availableModels = (modelData ?? []) as ExamModel[];
+      // A versão mais nova de cada modelo publicado substitui a anterior na tela.
+      const byNumber = new Map<number, ExamModel>();
+      for (const model of ((modelData ?? []) as ExamModel[]).sort((a, b) => b.version - a.version)) {
+        if (!byNumber.has(model.model_number)) byNumber.set(model.model_number, model);
+      }
+      const availableModels = [...byNumber.values()].sort((a, b) => a.model_number - b.model_number);
       setModels(availableModels);
       if (availableModels.length) setModelId(availableModels[0].id);
       const nextCounts: Record<string, number> = {};
@@ -77,12 +82,12 @@ export function ExamSetupPage() {
             </button>;
           })}</div>
         </section>
-        <section className="setup-block"><div className="block-heading"><span>02</span><div><h2>Quantidade de questões</h2><p>Todos os participantes recebem as mesmas questões e na mesma ordem.</p></div></div>
+        <section className="setup-block"><div className="block-heading"><span>02</span><div><h2>Quantidade de questões</h2><p>Escolha o tamanho da avaliação. Os tamanhos disponíveis dependem do banco publicado neste modelo.</p></div></div>
           <div className="size-grid">{sizes.map((size) => <button key={size} className={`size-option ${questionCount === size ? 'selected' : ''}`} disabled={size > available} onClick={() => setQuestionCount(size)}><strong>{size}</strong><small>QUESTÕES</small>{size > available && <span className="size-lock"><Lock size={11} />{available} disponíveis</span>}</button>)}</div>
-          {available < 40 && <div className="inline-hint"><FileText size={15} /> Este modelo possui {available} questões publicadas. Opções maiores serão liberadas após a revisão e publicação do restante do banco.</div>}
+          <div className="inline-hint"><FileText size={15} /> {available} questões publicadas neste modelo. As opções de 10, 15, 20, 30 e 40 questões ficam disponíveis conforme o total do banco.</div>
         </section>
       </div>
-      <aside className="setup-summary"><span className="section-index">RESUMO DA MISSÃO</span><h3>Pronto para começar?</h3><div className="summary-row"><span>Matéria</span><strong>{subject.title}</strong></div><div className="summary-row"><span>Modelo</span><strong>{selectedModel ? (postStudyMode ? 'Pós-estudo' : `Modelo 0${selectedModel.model_number}`) : '—'}</strong></div><div className="summary-row"><span>Questões</span><strong>{questionCount}</strong></div><div className="summary-row"><span>Tempo estimado</span><strong><Clock3 size={14} /> {duration} min</strong></div><div className="summary-rule" /><div className="summary-notice"><ShieldCheck size={17} /><p>A ordem das questões é fixa e compartilhada entre todos que realizarem esta versão.</p></div><button className="button button-primary start-button" disabled={!selectedModel || available < questionCount || busy} onClick={() => void begin()}>{busy ? 'PREPARANDO...' : 'INICIAR SIMULADO'}<ArrowRight size={17} /></button><small className="summary-foot">O cronômetro começa após a criação da tentativa. {postStudyMode ? 'Esta prova revisa os conceitos do PDF selecionado.' : ''}</small></aside>
+      <aside className="setup-summary"><span className="section-index">RESUMO DA MISSÃO</span><h3>Pronto para começar?</h3><div className="summary-row"><span>Matéria</span><strong>{subject.title}</strong></div><div className="summary-row"><span>Modelo</span><strong>{selectedModel ? (postStudyMode ? 'Pós-estudo' : `Modelo 0${selectedModel.model_number}`) : '—'}</strong></div><div className="summary-row"><span>Questões</span><strong>{questionCount}</strong></div><div className="summary-row"><span>Tempo estimado</span><strong><Clock3 size={14} /> {duration} min</strong></div><div className="summary-rule" /><div className="summary-notice"><ShieldCheck size={17} /><p>A ordem das questões é fixa e compartilhada entre todos que realizarem esta versão.</p></div><button className="button button-primary start-button" disabled={!selectedModel || available < questionCount || busy} onClick={() => void begin()}>{busy ? 'PREPARANDO...' : 'INICIAR SIMULADO'}<ArrowRight size={17} /></button><small className="summary-foot">O cronômetro começa após a criação da tentativa. {postStudyMode ? 'Esta avaliação revisa o material selecionado.' : 'A sequência é fixa para todos os alunos que escolhem este modelo.'}</small></aside>
     </div>
   </div>;
 }
