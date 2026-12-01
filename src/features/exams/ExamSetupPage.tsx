@@ -20,7 +20,7 @@ export function ExamSetupPage() {
   const isCfcSpecial = slug === 'cfc-geral' || slug === 'cfc-questoes-referencia';
   const isTopicSubject = slug.startsWith('aap-') || slug.startsWith('cesd-');
   const isSingleModel = isCfcSpecial || isTopicSubject;
-  const visibleSizes = sizes.filter((size) => size <= available);
+  const visibleSizes = sizes.filter((size) => size <= (counts[modelId] ?? 0));
   const [questionCount, setQuestionCount] = useState(isFixedCfcGeneral ? 40 : 10);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
