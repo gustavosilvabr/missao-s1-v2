@@ -27,11 +27,12 @@ export default function ExamDrawer() {
     let active = true;
     const loadSubjects = async () => {
       setLoading(true);
-      if (!supabase) {
+      const client = supabase;
+      if (!client) {
         if (active) setLoading(false);
         return;
       }
-      const { data, error } = await supabase
+      const { data, error } = await client
         .from("subjects")
         .select("id, slug, title, track, sort_order")
         .eq("is_active", true)
