@@ -1,22 +1,26 @@
-# Estado da entrega inicial
+# Estado atual da entrega
 
-## Incluído
-- Base React + TypeScript + Vite e tema responsivo escuro/cinematográfico.
-- Telas de autenticação, painel, seleção de matéria/modelo/tamanho, execução do simulado, resultado comentado e rankings.
-- Presença compartilhada por Supabase Realtime Presence.
-- Persistência de sessão com Supabase Auth/localStorage.
-- Migração SQL com RLS, gabarito em schema privado, RPCs de iniciar/salvar/finalizar/revisar/ranquear e imutabilidade de modelos publicados.
-- 40 questões piloto originais (10 para cada uma das quatro matérias enviadas).
-- Modelos 2 e 3 criados como rascunhos.
+## Entregue e verificado
 
-## Ainda depende de acesso ao ambiente do usuário
-- Aplicar as migrações no projeto Supabase efetivamente escolhido.
-- Preencher as variáveis reais de ambiente do Supabase.
-- Conectar o repositório GitHub original, integrar esta base à estrutura que já existe e publicar o commit.
-- Configurar o projeto Vercel e realizar o primeiro deploy.
-- Completar Modelos 1 com 40 questões por matéria e produzir Modelos 2 e 3; revisar o banco piloto com responsável pelo curso antes de liberar aos alunos.
+- Aplicação React + TypeScript + Vite, com layout responsivo, telas de autenticação, painel, simulados, resultado comentado e rankings.
+- Código-fonte e documentação publicados no repositório GitHub: https://github.com/gustavosilvabr/missao-s1-v2
+- Projeto Supabase de produção ativo e conectado à aplicação pela URL e pela chave pública publishable.
+- Banco com RLS, tabela privada de gabaritos, RPCs autenticadas para iniciar, salvar, finalizar, revisar e ranquear provas.
+- Quatro matérias cadastradas.
+- Oito provas publicadas, totalizando 80 vínculos de questões: Modelo 1 (10 por matéria) e revisão pós-estudo (10 por PDF).
+- Projeto publicado na Vercel: https://simulado-cesd-2026.vercel.app
+- Build de produção validado: TypeScript e Vite concluídos; o domínio respondeu HTTP 200.
+- Proteção SSO da equipe desativada para permitir acesso público ao domínio de produção.
 
-## Verificação técnica realizada nesta entrega
-- JSON do banco de questões validado: 40 questões, quatro alternativas cada e gabarito A–D.
-- Arquivos TypeScript/TSX verificados quanto à sintaxe.
-- Não foi possível confirmar o build final do Vite porque a instalação das dependências não foi concluída neste ambiente.
+## Limitações atuais do banco de questões
+
+- Cada prova publicada contém 10 questões. Os tamanhos 15, 20, 30 e 40 ficam indisponíveis até que haja questões revisadas suficientes em cada versão.
+- Modelos gerais 2 e 3 permanecem como rascunhos.
+- No Campo Técnico AAP, o Modelo 1 geral reutiliza o conjunto de 10 questões da revisão pós-estudo. Substituir por questões distintas antes de tratar os dois simulados como avaliações independentes.
+- As questões são originais e referenciadas às páginas das apostilas, mas precisam ser revisadas pelo responsável pelo curso antes de uso como avaliação oficial.
+
+## Próximos ajustes operacionais
+
+- A integração GitHub da conta Vercel ainda não está conectada em Login Connections. O deploy atual foi publicado diretamente e está acessível; para que novos pushes em `main` gerem deploy automático, conectar GitHub à conta Vercel e vincular o repositório ao projeto.
+- Conferir no Supabase Authentication → URL Configuration se o Site URL e a lista de Redirect URLs incluem `https://simulado-cesd-2026.vercel.app`, para que fluxos de confirmação de e-mail e recuperação de senha retornem ao domínio correto.
+- Ampliar e revisar os bancos de questões para liberar os modelos 2 e 3 e os simulados de 15 e 20 questões.
