@@ -2,25 +2,33 @@
 
 ## Entregue e verificado
 
-- Aplicação React + TypeScript + Vite, com layout responsivo, telas de autenticação, painel, simulados, resultado comentado e rankings.
-- Código-fonte e documentação publicados no repositório GitHub: https://github.com/gustavosilvabr/missao-s1-v2
-- Projeto Supabase de produção ativo e conectado à aplicação pela URL e pela chave pública publishable.
-- Banco com RLS, tabela privada de gabaritos, RPCs autenticadas para iniciar, salvar, finalizar, revisar e ranquear provas.
+- Aplicação React + TypeScript + Vite com painel de estudos, simulados, resultados comentados, rankings e presença.
+- Código-fonte e documentação publicados em https://github.com/gustavosilvabr/missao-s1-v2.
+- Supabase de produção conectado e com RLS, gabaritos privados e RPCs autenticadas.
 - Quatro matérias cadastradas.
-- Oito provas publicadas, totalizando 80 vínculos de questões: Modelo 1 (10 por matéria) e revisão pós-estudo (10 por PDF).
-- Projeto publicado na Vercel: https://simulado-cesd-2026.vercel.app
-- Build de produção validado: TypeScript e Vite concluídos; o domínio respondeu HTTP 200.
-- Proteção SSO da equipe desativada para permitir acesso público ao domínio de produção.
+- Modelos gerais 01, 02 e 03 publicados para as quatro matérias: 12 avaliações gerais, 40 questões cada.
+- Quatro simulados pós-estudo publicados, um para cada PDF, com 10 questões cada.
+- Total atual: 16 avaliações ativas e 520 vínculos de questão/prova.
+- 160 novas questões autorais incluídas, com quatro alternativas, gabarito privado, explicação e página de referência.
+- Os tamanhos 10, 15, 20, 30 e 40 foram testados no fluxo de início/finalização/revisão; os 12 modelos gerais iniciaram com 40 questões em teste transacional.
+- Projeto de produção na Vercel: https://simulado-cesd-2026.vercel.app.
 
-## Limitações atuais do banco de questões
+## Organização dos modelos
 
-- Cada prova publicada contém 10 questões. Os tamanhos 15, 20, 30 e 40 ficam indisponíveis até que haja questões revisadas suficientes em cada versão.
-- Modelos gerais 2 e 3 permanecem como rascunhos.
-- No Campo Técnico AAP, o Modelo 1 geral reutiliza o conjunto de 10 questões da revisão pós-estudo. Substituir por questões distintas antes de tratar os dois simulados como avaliações independentes.
-- As questões são originais e referenciadas às páginas das apostilas, mas precisam ser revisadas pelo responsável pelo curso antes de uso como avaliação oficial.
+- Modelo 01: nova versão 2; combina as 10 questões históricas com 30 questões novas.
+- Modelo 02: 40 questões novas.
+- Modelo 03: 10 questões históricas e 30 questões novas em combinação diferente.
+- Pós-estudo (modelo interno 90): permanece com 10 questões por apostila.
 
-## Próximos ajustes operacionais
+A versão anterior do Modelo 01 (v1) foi mantida publicada para preservar o histórico de tentativas. A interface escolhe a versão mais recente.
 
-- A integração GitHub da conta Vercel ainda não está conectada em Login Connections. O deploy atual foi publicado diretamente e está acessível; para que novos pushes em `main` gerem deploy automático, conectar GitHub à conta Vercel e vincular o repositório ao projeto.
-- Conferir no Supabase Authentication → URL Configuration se o Site URL e a lista de Redirect URLs incluem `https://simulado-cesd-2026.vercel.app`, para que fluxos de confirmação de e-mail e recuperação de senha retornem ao domínio correto.
-- Ampliar e revisar os bancos de questões para liberar os modelos 2 e 3 e os simulados de 15 e 20 questões.
+## Observações sobre o conteúdo
+
+- As questões são autorais e foram baseadas nas apostilas CESD 2024 e Campo Técnico AAP de 30/09/2026, com referências de página.
+- Não foi localizado um caderno oficial de prova CFC de outubro de 2026 para comparar questão por questão. O PPC/instrução de curso e a apostila AAP são referências de conteúdo, não um gabarito oficial da prova.
+- Recomenda-se revisão pelo instrutor responsável antes de uso como avaliação oficial.
+
+## Operação
+
+- A Vercel foi publicada por deploy direto. A integração GitHub da conta Vercel ainda não está conectada em Login Connections; novos commits podem exigir novo deploy manual.
+- Conferir no Supabase Authentication → URL Configuration se Site URL e Redirect URLs incluem https://simulado-cesd-2026.vercel.app.
