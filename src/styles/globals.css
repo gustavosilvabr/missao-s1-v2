@@ -438,7 +438,7 @@ h1, h2, h3, strong { letter-spacing: -.02em; }
 
 
 /* Exam drawer */
-.exam-drawer-trigger{position:fixed;right:22px;top:86px;z-index:70;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(248,125,11,.45);border-radius:999px;background:var(--card, #202020);color:var(--foreground, #fff);padding:11px 16px;font:600 13px/1 inherit;box-shadow:0 8px 28px rgba(0,0,0,.18);cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.exam-drawer-trigger{position:fixed;right:22px;top:86px;z-index:70;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(248,125,11,.45);border-radius:999px;background:var(--card, #202020);color:var(--foreground, #fff);padding:11px 16px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;box-shadow:0 8px 28px rgba(0,0,0,.18);cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
 .exam-drawer-trigger:hover{transform:translateY(-1px);border-color:#f87d0b;background:rgba(248,125,11,.12)}
 .exam-drawer-trigger svg{color:#f87d0b}
 .exam-drawer-layer{position:fixed;inset:0;z-index:120}
