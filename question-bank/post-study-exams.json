@@ -1,0 +1,802 @@
+[
+  {
+    "id": "fa0fab1e-196a-5ca0-bf93-a730fcebfac3",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Definição do DICA",
+    "difficulty": "basica",
+    "page": 7,
+    "question": "Segundo a apostila, o Direito Internacional dos Conflitos Armados (DICA) é aplicado:",
+    "options": {
+      "A": "exclusivamente em períodos de paz, para regular o comércio internacional.",
+      "B": "em conflitos armados internacionais ou não internacionais, com finalidade humanitária.",
+      "C": "apenas quando houver declaração formal de guerra entre dois Estados.",
+      "D": "somente em conflitos internos, sem participação de Estados."
+    },
+    "correct": "B",
+    "explanation": "A apostila define o DICA como um conjunto de normas internacionais aplicável a conflitos armados internacionais ou não internacionais, que limita meios e métodos e protege pessoas e bens.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 7",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "ffb73fa2-c181-5e02-a840-6d678b6a7f38",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Histórico do DICA",
+    "difficulty": "basica",
+    "page": 7,
+    "question": "Qual obra de Henry Dunant, publicada em 1862, é mencionada como marco na formação da convicção humanitária que influenciou o DICA?",
+    "options": {
+      "A": "O Espírito das Leis.",
+      "B": "Lembranças de Solferino.",
+      "C": "A Arte da Guerra.",
+      "D": "O Contrato Social."
+    },
+    "correct": "B",
+    "explanation": "O material cita a obra “Lembranças de Solferino” (1862), relacionada ao desenvolvimento da proteção da dignidade humana durante conflitos.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 7",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "3c2816a9-6a18-5172-9324-d807ab8fd214",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Direitos Humanos e DICA",
+    "difficulty": "intermediaria",
+    "page": 8,
+    "question": "Qual distinção entre Direitos Humanos e DICA é apresentada no material?",
+    "options": {
+      "A": "Direitos Humanos se aplicam somente em conflitos armados e o DICA apenas em tempo de paz.",
+      "B": "Direitos Humanos tutelam direitos fundamentais na relação indivíduo-Estado; o DICA se aplica por ocasião de conflitos armados.",
+      "C": "O DICA trata apenas de relações trabalhistas, enquanto os Direitos Humanos tratam de relações comerciais.",
+      "D": "Os dois possuem fundamentos incompatíveis e não protegem a integridade humana."
+    },
+    "correct": "B",
+    "explanation": "A apostila diferencia os campos de aplicação, mas destaca que ambos compartilham o fundamento do respeito à integridade física e moral da pessoa.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 8",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "d17b187c-41c9-57d9-8565-9863e34c0c73",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Princípio da limitação",
+    "difficulty": "intermediaria",
+    "page": 8,
+    "question": "Uma parte em conflito pretende empregar um método que provoque sofrimento desnecessário e danos supérfluos. Qual princípio básico do DICA se relaciona diretamente com a proibição descrita?",
+    "options": {
+      "A": "Distinção.",
+      "B": "Limitação.",
+      "C": "Mobilidade geográfica.",
+      "D": "Disponibilidade permanente."
+    },
+    "correct": "B",
+    "explanation": "O princípio da limitação estabelece que a escolha dos meios para causar danos ao inimigo não é ilimitada e exclui métodos que provoquem sofrimento desnecessário ou danos supérfluos.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 8",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "369b543d-7e8b-5b51-92e2-609b5152e856",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Princípio da necessidade militar",
+    "difficulty": "intermediaria",
+    "page": 8,
+    "question": "De acordo com a apostila, a necessidade militar permite:",
+    "options": {
+      "A": "qualquer conduta, desde que acelere o cumprimento da missão.",
+      "B": "o uso da força correspondente à vantagem militar pretendida, sem justificar condutas desumanas ou proibidas pelo DICA.",
+      "C": "ignorar os princípios humanitários sempre que houver urgência tática.",
+      "D": "atacar bens civis quando não houver objetivos militares próximos."
+    },
+    "correct": "B",
+    "explanation": "O uso da força deve corresponder à vantagem militar pretendida. A necessidade militar não justifica condutas desumanas nem atividades proibidas pelo DICA.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 8",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "6836dc4a-827d-5d05-868d-c7b61e092884",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Convenções de Genebra",
+    "difficulty": "basica",
+    "page": 9,
+    "question": "Qual das alternativas relaciona corretamente a Segunda Convenção de Genebra ao tema tratado?",
+    "options": {
+      "A": "Tratamento dos prisioneiros de guerra.",
+      "B": "Proteção dos civis em tempo de guerra.",
+      "C": "Melhoria das condições dos feridos, enfermos e náufragos das Forças Armadas no mar.",
+      "D": "Proteção de bens culturais em tempo de paz."
+    },
+    "correct": "C",
+    "explanation": "A Segunda Convenção de Genebra trata da melhoria das condições dos feridos, enfermos e náufragos das Forças Armadas no mar.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 9",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "77397245-721f-578e-94fd-29ccdbd552d2",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Direito de Haia",
+    "difficulty": "intermediaria",
+    "page": 9,
+    "question": "Uma questão sobre limitações aos meios empregados para provocar danos ao inimigo durante operações militares está ligada principalmente ao:",
+    "options": {
+      "A": "Direito de Genebra.",
+      "B": "Direito de Haia.",
+      "C": "Direito Civil.",
+      "D": "Direito Administrativo."
+    },
+    "correct": "B",
+    "explanation": "O Direito de Haia estabelece direitos e deveres dos beligerantes durante a condução das operações militares e limita os meios utilizados para provocar danos.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 9",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "b00331df-1ab2-50e8-8287-84288cffc6a0",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Direito de Nova York",
+    "difficulty": "intermediaria",
+    "page": 10,
+    "question": "O chamado Direito de Nova York ou Direito Misto caracteriza-se por:",
+    "options": {
+      "A": "tratar exclusivamente da proteção dos prisioneiros de guerra.",
+      "B": "substituir as Convenções de Genebra por legislação exclusivamente nacional.",
+      "C": "reunir aspectos complementares das vertentes de Haia e Genebra, com normas originadas no âmbito da ONU.",
+      "D": "regular apenas a organização interna das Forças Armadas."
+    },
+    "correct": "C",
+    "explanation": "A apostila descreve o Direito de Nova York como uma corrente que combina e complementa aspectos de Haia e Genebra, com participação do âmbito da ONU.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 10",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "507f914d-4332-5cd6-a0d8-e490c03021c5",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Conflitos armados",
+    "difficulty": "intermediaria",
+    "page": 10,
+    "question": "Segundo a organização conceitual adotada na apostila, o DICA pode ser aplicado:",
+    "options": {
+      "A": "somente a conflitos armados internacionais.",
+      "B": "somente a conflitos armados não internacionais.",
+      "C": "a conflitos armados internacionais e não internacionais.",
+      "D": "apenas após a assinatura de um tratado de paz."
+    },
+    "correct": "C",
+    "explanation": "A própria definição de DICA apresentada no início da apostila abrange conflitos armados internacionais e não internacionais.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 10",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "3a71bee3-bcf0-5bfa-bd73-b9d9b198d31b",
+    "subject": "etica-profissional-militar",
+    "model": 90,
+    "topic": "Tribunal Penal Internacional",
+    "difficulty": "avancada",
+    "page": 12,
+    "question": "No contexto do capítulo sobre o Tribunal Penal Internacional, a apostila o apresenta como instituição relacionada:",
+    "options": {
+      "A": "à apuração e ao julgamento de crimes internacionais de maior gravidade previstos em seu estatuto.",
+      "B": "à elaboração das escalas de serviço das Organizações Militares.",
+      "C": "à revisão administrativa de decisões disciplinares internas da Aeronáutica.",
+      "D": "à substituição automática dos tribunais nacionais em qualquer infração."
+    },
+    "correct": "A",
+    "explanation": "O capítulo final da apostila trata do Tribunal Penal Internacional no contexto da responsabilização por crimes internacionais. A questão cobra a ideia geral, sem ampliar suas competências para infrações comuns.",
+    "source_document": "Apostila CESD 2024 — Ética Profissional Militar",
+    "source_reference": "Apostila CESD 2024 — Ética Profissional Militar, página 12",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "198f187b-dbcc-51bd-95d6-0144d32df36e",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Higiene ocupacional",
+    "difficulty": "basica",
+    "page": 7,
+    "question": "A higiene do trabalho ou higiene ocupacional tem caráter preventivo porque busca:",
+    "options": {
+      "A": "atuar somente depois da ocorrência de acidentes.",
+      "B": "reduzir acidentes e doenças ocupacionais por meio de medidas relacionadas ao ambiente de trabalho.",
+      "C": "substituir o treinamento dos trabalhadores por medidas exclusivamente médicas.",
+      "D": "eliminar a necessidade de avaliar as condições do ambiente."
+    },
+    "correct": "B",
+    "explanation": "A apostila descreve a higiene ocupacional como conjunto de medidas preventivas relacionadas ao ambiente de trabalho, visando reduzir acidentes e doenças ocupacionais.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 7",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "272e411c-b7c2-520c-9965-206639518087",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Segurança do trabalho",
+    "difficulty": "basica",
+    "page": 7,
+    "question": "Conforme a definição da apostila, a segurança do trabalho reúne medidas destinadas a:",
+    "options": {
+      "A": "prevenir acidentes, eliminando condições inseguras e orientando pessoas em práticas preventivas.",
+      "B": "aumentar a produção sem considerar o ambiente.",
+      "C": "tratar exclusivamente doenças que não tenham relação com o trabalho.",
+      "D": "transferir integralmente a responsabilidade de prevenção ao trabalhador."
+    },
+    "correct": "A",
+    "explanation": "A definição apresentada inclui medidas técnicas, médicas e educacionais para prevenir acidentes, eliminar condições inseguras e instruir pessoas.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 7",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "caee0874-b600-5abc-ac34-52a89f255479",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Acidente de serviço militar",
+    "difficulty": "intermediaria",
+    "page": 8,
+    "question": "A apostila inclui como possível acidente de serviço do militar da ativa o evento ocorrido:",
+    "options": {
+      "A": "durante qualquer deslocamento particular, sem relação com serviço ou missão.",
+      "B": "no deslocamento entre a residência e a Organização Militar ou local de trabalho, nos termos descritos no material.",
+      "C": "somente dentro da Organização Militar e durante o expediente normal.",
+      "D": "apenas em viagem internacional."
+    },
+    "correct": "B",
+    "explanation": "O material inclui o deslocamento entre residência e Organização Militar, local de trabalho ou local de início/prosseguimento da missão e vice-versa.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 8",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "3d0fd104-d0dd-57d3-993b-5e0065fbc064",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Doença ocupacional e doença do trabalho",
+    "difficulty": "intermediaria",
+    "page": 9,
+    "question": "Na distinção apresentada na apostila, a silicose decorrente da manipulação de areia sem proteção é exemplo de:",
+    "options": {
+      "A": "doença inerente ao grupo etário.",
+      "B": "doença ocupacional ligada ao exercício de atividade peculiar.",
+      "C": "doença endêmica sem relação com o trabalho.",
+      "D": "doença degenerativa sem relação causal com a atividade."
+    },
+    "correct": "B",
+    "explanation": "A apostila apresenta a silicose decorrente da manipulação de areia sem proteção como exemplo de doença ocupacional, produzida ou desencadeada por atividade peculiar.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 9",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "32d253f9-5ea1-5749-9ce3-94befa63b4ad",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Acidente e incidente",
+    "difficulty": "basica",
+    "page": 9,
+    "question": "Qual alternativa expressa corretamente a diferença entre acidente e incidente segundo o material?",
+    "options": {
+      "A": "Acidente é sempre planejado; incidente é um evento sem risco.",
+      "B": "Acidente resulta em lesão, doença, morte, dano ou perda; incidente tem potencial para levar a um acidente ou deu origem a ele.",
+      "C": "Acidente e incidente são sinônimos e não possuem distinção.",
+      "D": "Incidente é a consequência física de um perigo, enquanto acidente é apenas a probabilidade."
+    },
+    "correct": "B",
+    "explanation": "A apostila define acidente como evento não programado que resulta em perda e incidente como evento com potencial de levar a um acidente ou que deu origem a um acidente.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 9",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "4b13cf47-5be4-58a1-bed7-c02b87daff36",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Perigo e risco",
+    "difficulty": "intermediaria",
+    "page": 9,
+    "question": "No vocabulário de segurança do trabalho, o risco corresponde:",
+    "options": {
+      "A": "à fonte ou situação com potencial de provocar dano.",
+      "B": "à consequência de um perigo em termos de lesão ou prejuízo.",
+      "C": "à combinação da probabilidade de ocorrência e da gravidade de um evento perigoso.",
+      "D": "ao estado de bem-estar físico, mental e social."
+    },
+    "correct": "C",
+    "explanation": "Risco é a combinação entre a probabilidade de ocorrência e a gravidade de um evento perigoso. A fonte com potencial de dano é o perigo.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 9",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "aa6d735d-e13e-501f-935a-783651a9a869",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Avaliação qualitativa",
+    "difficulty": "basica",
+    "page": 10,
+    "question": "Ao perceber pelo olfato um vazamento de gás em um botijão, o avaliador está utilizando um exemplo de:",
+    "options": {
+      "A": "avaliação quantitativa.",
+      "B": "avaliação qualitativa.",
+      "C": "avaliação estatística de acidentes.",
+      "D": "medição instrumental de pressão sonora."
+    },
+    "correct": "B",
+    "explanation": "A avaliação qualitativa é preliminar e utiliza a sensibilidade do avaliador para identificar o risco. A apostila usa o olfato na identificação de vazamento de gás como exemplo.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 10",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "6c717317-6401-536e-9e8f-0b9b717790f1",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Avaliação quantitativa",
+    "difficulty": "intermediaria",
+    "page": 11,
+    "question": "Para medir o nível de ruído de uma máquina, utilizando instrumentos destinados à quantificação, a modalidade de avaliação indicada é:",
+    "options": {
+      "A": "avaliação qualitativa.",
+      "B": "avaliação quantitativa.",
+      "C": "avaliação subjetiva exclusivamente visual.",
+      "D": "avaliação informal sem método."
+    },
+    "correct": "B",
+    "explanation": "A avaliação quantitativa mede e compara riscos por método científico e instrumentos, como medidores de pressão sonora para avaliar ruído.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 11",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "c8bbf133-7722-57e6-8c44-442eaa5e6ccb",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "Causas de acidentes",
+    "difficulty": "intermediaria",
+    "page": 12,
+    "question": "A realização da limpeza de uma máquina enquanto ela permanece em funcionamento é usada na apostila como exemplo de:",
+    "options": {
+      "A": "negligência.",
+      "B": "imperícia.",
+      "C": "imprudência.",
+      "D": "avaliação quantitativa."
+    },
+    "correct": "A",
+    "explanation": "O material apresenta a limpeza de máquina em funcionamento como exemplo de negligência, definida como omissão voluntária do cuidado ou falta de atenção.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 12",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "4ecce7db-f4c7-5890-b687-61d2fe0aee96",
+    "subject": "higiene-seguranca-trabalho",
+    "model": 90,
+    "topic": "EPC e EPI",
+    "difficulty": "intermediaria",
+    "page": 19,
+    "question": "Quando não é possível eliminar o risco por outras medidas ou por equipamentos de proteção coletiva, a apostila indica que o EPI:",
+    "options": {
+      "A": "substitui permanentemente todas as medidas de proteção coletiva.",
+      "B": "deve ser utilizado individualmente para proteger a pessoa contra riscos à saúde ou segurança.",
+      "C": "é um dispositivo destinado obrigatoriamente à proteção simultânea de toda a equipe.",
+      "D": "pode ser escolhido sem considerar o tipo de risco ou a atividade."
+    },
+    "correct": "B",
+    "explanation": "A apostila define EPI como dispositivo de uso individual e indica seu emprego quando não for possível eliminar o risco por outras medidas ou EPC, também podendo complementar a proteção coletiva.",
+    "source_document": "Apostila CESD 2024 — Higiene e Segurança do Trabalho",
+    "source_reference": "Apostila CESD 2024 — Higiene e Segurança do Trabalho, página 19",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "dbf4e7da-b866-5852-a73f-567c45153d7b",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Características da profissão militar",
+    "difficulty": "basica",
+    "page": 8,
+    "question": "A disponibilidade permanente, descrita entre as características da profissão militar, significa que o militar:",
+    "options": {
+      "A": "atua apenas durante um expediente fixo de oito horas.",
+      "B": "permanece disponível para o serviço ao longo das 24 horas do dia, nos termos apresentados no material.",
+      "C": "pode recusar movimentações geográficas por motivos pessoais.",
+      "D": "fica dispensado de aperfeiçoamento após a formação inicial."
+    },
+    "correct": "B",
+    "explanation": "A apostila descreve a disponibilidade permanente como a manutenção da disponibilidade para o serviço ao longo das 24 horas do dia.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 8",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "c7e2099e-a954-5dbd-92e6-2a6e7eb2d87f",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Formação militar",
+    "difficulty": "intermediaria",
+    "page": 10,
+    "question": "Segundo a apostila, os alunos das escolas de formação militar são avaliados em campos que incluem:",
+    "options": {
+      "A": "somente o campo intelectual.",
+      "B": "apenas os campos físico e disciplinar.",
+      "C": "campos intelectual, psicológico, físico, moral, disciplinar e de aptidão específica.",
+      "D": "exclusivamente a aptidão técnica para a especialidade."
+    },
+    "correct": "C",
+    "explanation": "O texto cita avaliação nos campos intelectual, psicológico, físico, moral, disciplinar e de aptidão específica para a carreira militar.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 10",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "ea24f0e5-7ed1-57a4-a1a9-133885430655",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Responsabilidade militar",
+    "difficulty": "intermediaria",
+    "page": 11,
+    "question": "De acordo com o Art. 41 do Estatuto dos Militares, conforme reproduzido na apostila, cabe ao militar:",
+    "options": {
+      "A": "compartilhar sempre a responsabilidade de suas decisões com o subordinado mais antigo.",
+      "B": "assumir responsabilidade integral pelas decisões que tomar, pelas ordens que emitir e pelos atos que praticar.",
+      "C": "responder somente pelas ordens escritas que emitir.",
+      "D": "responder apenas por atos praticados fora do serviço."
+    },
+    "correct": "B",
+    "explanation": "A apostila transcreve o Art. 41, que atribui ao militar responsabilidade integral pelas decisões, ordens e atos praticados.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 11",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "2677ee11-ac88-5896-b959-e39143cc615a",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Valores militares",
+    "difficulty": "basica",
+    "page": 13,
+    "question": "Qual alternativa apresenta uma manifestação essencial do valor militar expressamente listada no Art. 27?",
+    "options": {
+      "A": "Individualismo profissional.",
+      "B": "Patriotismo.",
+      "C": "Neutralidade perante a Pátria.",
+      "D": "Busca de vantagem pessoal."
+    },
+    "correct": "B",
+    "explanation": "O Art. 27, apresentado na apostila, enumera entre as manifestações essenciais do valor militar o patriotismo, o civismo, a fé na missão, o espírito de corpo, o amor à profissão das armas e o aprimoramento técnico-profissional.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 13",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "7c2e53bc-1af3-53b1-99c5-2e80a66a5eb9",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Deveres militares",
+    "difficulty": "intermediaria",
+    "page": 14,
+    "question": "Entre os deveres militares elencados no Art. 31 está:",
+    "options": {
+      "A": "priorizar interesses pessoais sobre os da Pátria.",
+      "B": "a dedicação e fidelidade à Pátria, cuja honra, integridade e instituições devem ser defendidas.",
+      "C": "dispensar o culto aos Símbolos Nacionais quando em serviço interno.",
+      "D": "cumprir somente ordens que tragam benefício individual."
+    },
+    "correct": "B",
+    "explanation": "A apostila apresenta no Art. 31 a dedicação e fidelidade à Pátria, inclusive com o sacrifício da própria vida, como dever militar.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 14",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "b62d0750-e388-5840-88d3-3daef3158b73",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Hierarquia e disciplina",
+    "difficulty": "intermediaria",
+    "page": 20,
+    "question": "Segundo o Art. 14 do Estatuto dos Militares, hierarquia e disciplina:",
+    "options": {
+      "A": "são princípios aplicáveis apenas em situações de guerra.",
+      "B": "constituem a base institucional das Forças Armadas.",
+      "C": "são facultativas para militares na inatividade.",
+      "D": "substituem a responsabilidade individual do militar."
+    },
+    "correct": "B",
+    "explanation": "O Art. 14 afirma que hierarquia e disciplina são a base institucional das Forças Armadas, e que autoridade e responsabilidade crescem com o grau hierárquico.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 20",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "2ef06a97-3b52-593b-8cf7-81906bf50c13",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Compromisso militar",
+    "difficulty": "basica",
+    "page": 23,
+    "question": "O compromisso de honra previsto no Art. 32 do Estatuto dos Militares expressa:",
+    "options": {
+      "A": "a aceitação consciente das obrigações e deveres militares e a firme disposição de bem cumpri-los.",
+      "B": "a renúncia à hierarquia e à disciplina.",
+      "C": "a autorização para escolher quais deveres serão cumpridos.",
+      "D": "a dispensa de compromisso para militares incorporados."
+    },
+    "correct": "A",
+    "explanation": "O Art. 32, reproduzido na apostila, determina que o cidadão que ingressa nas Forças Armadas presta compromisso de honra, aceitando conscientemente obrigações e deveres militares.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 23",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "64488371-11a7-5bdf-96ef-2fe971c01305",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Comando e subordinação",
+    "difficulty": "intermediaria",
+    "page": 23,
+    "question": "Conforme o Art. 35 do Estatuto, a subordinação militar:",
+    "options": {
+      "A": "retira a dignidade pessoal do subordinado.",
+      "B": "decorre exclusivamente da estrutura hierarquizada das Forças Armadas e não afeta a dignidade pessoal do militar.",
+      "C": "existe somente entre militares de quadros diferentes.",
+      "D": "depende da vontade pessoal do superior."
+    },
+    "correct": "B",
+    "explanation": "A apostila transcreve o Art. 35: a subordinação não afeta a dignidade pessoal e decorre da estrutura hierarquizada das Forças Armadas.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 23",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "a340c069-b935-5b82-9f9a-36da760ab823",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "RISAER e sentinela",
+    "difficulty": "intermediaria",
+    "page": 29,
+    "question": "Segundo o RISAER reproduzido na apostila, uma sentinela móvel é aquela que:",
+    "options": {
+      "A": "permanece restrita a um determinado local.",
+      "B": "se desloca por um itinerário previamente estabelecido.",
+      "C": "atua exclusivamente como comandante da guarda.",
+      "D": "permanece sempre no Portão Principal da OM."
+    },
+    "correct": "B",
+    "explanation": "O Art. 136 distingue a sentinela fixa, restrita a determinado local, da sentinela móvel, que se desloca por itinerário previamente estabelecido.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 29",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "8226e3b2-da31-5bd5-8e94-dfc9de1434a6",
+    "subject": "legislacao-militar-doutrina",
+    "model": 90,
+    "topic": "Regulamento Disciplinar da Aeronáutica",
+    "difficulty": "intermediaria",
+    "page": 33,
+    "question": "Conforme o Art. 8º do Regulamento Disciplinar da Aeronáutica transcrito na apostila, transgressão disciplinar é:",
+    "options": {
+      "A": "qualquer conduta lícita praticada durante o serviço.",
+      "B": "toda ação ou omissão contrária ao dever militar, classificada nos termos do Regulamento.",
+      "C": "sinônimo de crime militar, sem qualquer distinção.",
+      "D": "somente a violação de uma ordem escrita do Comandante."
+    },
+    "correct": "B",
+    "explanation": "O Art. 8º define transgressão disciplinar como ação ou omissão contrária ao dever militar e distingue-a do crime militar, que é ofensa mais grave.",
+    "source_document": "Apostila CESD 2024 — Legislação Militar e Doutrina",
+    "source_reference": "Apostila CESD 2024 — Legislação Militar e Doutrina, página 33",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "c9a51ae8-a881-56d2-a385-cc70b8c676bd",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Memória RAM",
+    "difficulty": "basica",
+    "page": 6,
+    "question": "Na classificação de memórias apresentada na apostila, a memória RAM é:",
+    "options": {
+      "A": "permanente e não volátil, mantendo os dados mesmo sem energia.",
+      "B": "volátil e utilizada para armazenar temporariamente dados de programas em processamento.",
+      "C": "um dispositivo de armazenamento magnético secundário.",
+      "D": "responsável exclusivamente pelas rotinas de inicialização BIOS/UEFI."
+    },
+    "correct": "B",
+    "explanation": "A apostila descreve a RAM como memória volátil, que abriga temporariamente dados e programas em processamento e perde seu conteúdo quando cessa a alimentação elétrica.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 6",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "e0975efc-5b82-5ddb-85d6-0c1279726a11",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Unidades digitais",
+    "difficulty": "basica",
+    "page": 6,
+    "question": "De acordo com o material, um Byte corresponde a:",
+    "options": {
+      "A": "dois bits.",
+      "B": "quatro bits.",
+      "C": "oito bits.",
+      "D": "dezesseis bits."
+    },
+    "correct": "C",
+    "explanation": "A apostila define Byte como o agrupamento lógico ordenado de oito bits.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 6",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "5de7e139-3f27-5669-86a0-db4b75c19a65",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Classificação de informação",
+    "difficulty": "intermediaria",
+    "page": 10,
+    "question": "Segundo a tabela de graus de sigilo apresentada no módulo de redação oficial, o prazo máximo indicado para informação reservada é de:",
+    "options": {
+      "A": "5 anos.",
+      "B": "10 anos.",
+      "C": "15 anos.",
+      "D": "25 anos."
+    },
+    "correct": "A",
+    "explanation": "A apostila apresenta os prazos máximos da LAI no quadro: ultrassecreta 25 anos, secreta 15 anos e reservada 5 anos.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 10",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "8e0c33ad-aa73-5633-865e-539b2f20084e",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Redação oficial",
+    "difficulty": "intermediaria",
+    "page": 9,
+    "question": "A apostila relaciona a padronização da confecção de documentos oficiais na FAB, entre outras referências, à:",
+    "options": {
+      "A": "NSCA 5-3 e ao Manual MD33-M-02.",
+      "B": "apenas às regras de correspondência comercial privada.",
+      "C": "somente ao Código de Trânsito Brasileiro.",
+      "D": "exclusivamente ao regulamento de uniformes."
+    },
+    "correct": "A",
+    "explanation": "O material afirma que a confecção de documentos oficiais segue a NSCA 5-3, o Manual MD33-M-02, o Decreto nº 9.758/2019 e a Lei de Acesso à Informação.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 9",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "affd7611-9d22-5b3c-b351-907f23f6ac49",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Sistema SILOMS",
+    "difficulty": "basica",
+    "page": 21,
+    "question": "Qual é a finalidade central do SILOMS descrita na apostila?",
+    "options": {
+      "A": "Gerenciar exclusivamente escalas de serviço.",
+      "B": "Centralizar dados de logística de material e serviços da Aeronáutica, incluindo rotinas de suprimento e manutenção.",
+      "C": "Substituir todas as publicações técnicas do SISMA.",
+      "D": "Controlar o acesso de visitantes às Organizações Militares."
+    },
+    "correct": "B",
+    "explanation": "SILOMS significa Sistema Integrado de Logística de Material e de Serviços da Aeronáutica e funciona como base centralizadora de dados de suprimento e manutenção.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 21",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "d4b18b6c-17ca-5fed-89a6-7a1782c7ea83",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Registros de manutenção",
+    "difficulty": "intermediaria",
+    "page": 21,
+    "question": "Segundo a apostila, a rotina operacional no SILOMS inclui:",
+    "options": {
+      "A": "abrir Ordens de Serviço, identificar equipamentos, registrar horas-homem e dar baixa de sobressalentes.",
+      "B": "registrar apenas o nome do operador, sem histórico das atividades.",
+      "C": "substituir o controle de material por mensagens informais.",
+      "D": "apagar o histórico de manutenção depois da conclusão do serviço."
+    },
+    "correct": "A",
+    "explanation": "A apostila menciona abertura eletrônica de Ordens de Serviço, identificação dos equipamentos, registro de horas-homem e baixa formal de sobressalentes.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 21",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "3d266f19-d180-5d50-b805-2b1f723f2370",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Lei de Ohm",
+    "difficulty": "basica",
+    "page": 29,
+    "question": "Qual expressão representa corretamente a Lei de Ohm conforme a apostila?",
+    "options": {
+      "A": "V = R × I.",
+      "B": "V = R + I.",
+      "C": "V = I − R.",
+      "D": "V = R ÷ I."
+    },
+    "correct": "A",
+    "explanation": "O material apresenta a relação entre tensão, resistência e corrente pela expressão V = R × I.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 29",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "534245de-1977-5c78-94ee-47db220ae32a",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Segurança na substituição de pneus",
+    "difficulty": "intermediaria",
+    "page": 31,
+    "question": "Antes de erguer uma viatura para substituir um pneu, o material orienta:",
+    "options": {
+      "A": "estacionar em local nivelado, acionar o freio de estacionamento e colocar calços nas rodas diagonalmente opostas.",
+      "B": "deixar o motor ligado e manter a viatura em declive.",
+      "C": "retirar os calços antes de posicionar o macaco.",
+      "D": "apoiar o macaco em qualquer ponto da carroceria."
+    },
+    "correct": "A",
+    "explanation": "A apostila orienta estacionar em local nivelado, acionar o freio, engatar marcha, colocar calços nas rodas diagonalmente opostas e usar o ponto de apoio estrutural indicado pelo fabricante.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 31",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "55632a4f-6902-557e-b970-781604c9c3aa",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Corrosão eletroquímica",
+    "difficulty": "avancada",
+    "page": 33,
+    "question": "Para formar uma célula galvânica elementar de corrosão eletroquímica, a apostila indica a coexistência de:",
+    "options": {
+      "A": "ânodo, cátodo, condutor metálico e eletrólito.",
+      "B": "apenas oxigênio e tinta protetora.",
+      "C": "motor, alternador, fusível e bateria.",
+      "D": "somente duas superfícies metálicas sem eletrólito."
+    },
+    "correct": "A",
+    "explanation": "O texto identifica quatro elementos fundamentais: área anódica, área catódica, condutor metálico e eletrólito.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 33",
+    "exam_kind": "post-study"
+  },
+  {
+    "id": "3a675e53-52eb-58d2-91f5-b6534c889b42",
+    "subject": "campo-tecnico-aap",
+    "model": 90,
+    "topic": "Biossegurança",
+    "difficulty": "intermediaria",
+    "page": 37,
+    "question": "Na cadeia asséptica descrita na apostila, esterilização é o processo que:",
+    "options": {
+      "A": "elimina apenas microrganismos patogênicos em superfícies, exceto esporos.",
+      "B": "assegura a completa eliminação ou destruição de todas as formas de vida microbiana, inclusive esporos bacterianos.",
+      "C": "consiste somente na aplicação de antissépticos sobre a pele.",
+      "D": "substitui o monitoramento dos ciclos de processamento."
+    },
+    "correct": "B",
+    "explanation": "A apostila diferencia esterilização, que elimina todas as formas de vida microbiana inclusive esporos, de desinfecção, que não alcança a forma esporulada.",
+    "source_document": "Apostila Campo Técnico AAP — 30 de setembro de 2026",
+    "source_reference": "Apostila Campo Técnico AAP — 30 de setembro de 2026, página 37",
+    "exam_kind": "post-study"
+  }
+]

@@ -1,0 +1,23 @@
+:root {
+  color-scheme: dark;
+  --bg: #080d14;
+  --bg-soft: #0d141e;
+  --panel: #111b27;
+  --panel-2: #162331;
+  --line: rgba(176, 198, 218, .13);
+  --line-strong: rgba(176, 198, 218, .24);
+  --text: #eef4f8;
+  --muted: #93a4b4;
+  --subtle: #617386;
+  --accent: #d5b36a;
+  --accent-bright: #f0ce84;
+  --blue: #6fa7c6;
+  --success: #68c69a;
+  --danger: #e17e7e;
+  --font-display: 'Barlow Condensed', Impact, sans-serif;
+  --font-body: 'DM Sans', Arial, sans-serif;
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}

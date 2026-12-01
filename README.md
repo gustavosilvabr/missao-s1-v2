@@ -16,7 +16,7 @@ Plataforma web de simulados para o Curso de Especialização de Soldados (CESD).
 
 ## Bancos de questões
 
-No projeto Supabase online existem oito provas publicadas, totalizando 80 questões: Modelo 1 (10 por disciplina) e pós-estudo (10 por PDF) para as quatro matérias.
+No projeto Supabase online existem oito provas publicadas, totalizando 80 questões: Modelo 1 (10 por disciplina) e pós-estudo (10 por PDF) para as quatro matérias. O pós-estudo usa o modelo interno `90`, separado dos Modelos 1–3.
 
 As opções de 15, 20, 30 e 40 questões permanecem bloqueadas até que cada versão tenha a quantidade correspondente de questões revisadas e publicadas. Modelos 2 e 3 estão em rascunho.
 

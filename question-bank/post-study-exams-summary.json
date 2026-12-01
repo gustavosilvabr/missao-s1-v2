@@ -1,0 +1,55 @@
+{
+  "etica-profissional-militar": {
+    "title": "Ética Profissional Militar",
+    "questions": 10,
+    "pages": [
+      7,
+      8,
+      9,
+      10,
+      12
+    ]
+  },
+  "higiene-seguranca-trabalho": {
+    "title": "Higiene e Segurança do Trabalho",
+    "questions": 10,
+    "pages": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      19
+    ]
+  },
+  "legislacao-militar-doutrina": {
+    "title": "Legislação Militar e Doutrina",
+    "questions": 10,
+    "pages": [
+      8,
+      10,
+      11,
+      13,
+      14,
+      20,
+      23,
+      29,
+      33
+    ]
+  },
+  "campo-tecnico-aap": {
+    "title": "Campo Técnico AAP",
+    "questions": 10,
+    "pages": [
+      6,
+      9,
+      10,
+      21,
+      29,
+      31,
+      33,
+      37
+    ]
+  }
+}

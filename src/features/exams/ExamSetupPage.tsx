@@ -1,0 +1,88 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check, Clock3, FileText, Lock, ShieldCheck } from 'lucide-react';
+import { supabase } from '../../lib/supabase/client';
+import { startExam } from './exam.service';
+import type { ExamModel, Subject } from '../../types/app';
+
+const sizes = [10, 15, 20, 30, 40];
+
+export function ExamSetupPage() {
+  const { slug = '' } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const postStudyMode = location.pathname.startsWith('/apostilas/');
+  const [subject, setSubject] = useState<Subject | null>(null);
+  const [models, setModels] = useState<ExamModel[]>([]);
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  const [modelId, setModelId] = useState('');
+  const [questionCount, setQuestionCount] = useState(10);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      if (!supabase) return;
+      const { data: subjectData } = await supabase.from('subjects').select('*').eq('slug', slug).single();
+      if (!active || !subjectData) return;
+      setSubject(subjectData as Subject);
+      let modelQuery = supabase.from('exam_models').select('*').eq('subject_id', subjectData.id).eq('status', 'published');
+      modelQuery = postStudyMode ? modelQuery.eq('model_number', 90) : modelQuery.in('model_number', [1, 2, 3]);
+      const { data: modelData } = await modelQuery.order('model_number');
+      if (!active) return;
+      const availableModels = (modelData ?? []) as ExamModel[];
+      setModels(availableModels);
+      if (availableModels.length) setModelId(availableModels[0].id);
+      const nextCounts: Record<string, number> = {};
+      await Promise.all(availableModels.map(async (model) => {
+        const { count } = await supabase!.from('exam_model_questions').select('*', { count: 'exact', head: true }).eq('exam_model_id', model.id);
+        nextCounts[model.id] = count ?? 0;
+      }));
+      if (active) setCounts(nextCounts);
+    }
+    void load();
+    return () => { active = false; };
+  }, [slug, postStudyMode]);
+
+  const selectedModel = models.find((model) => model.id === modelId);
+  const available = counts[modelId] ?? 0;
+  const duration = useMemo(() => selectedModel ? Math.ceil(questionCount * Number(selectedModel.minutes_per_question)) : Math.ceil(questionCount * 1.5), [selectedModel, questionCount]);
+
+  async function begin() {
+    if (!modelId) return;
+    setBusy(true); setError('');
+    try {
+      const attempt = await startExam(modelId, questionCount);
+      navigate(`/simulado/${attempt.attempt_id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Não foi possível iniciar o simulado.');
+    } finally { setBusy(false); }
+  }
+
+  if (!subject) return <div className="empty-state">Carregando matéria...</div>;
+
+  return <div className="setup-page">
+    <Link to="/" className="back-link"><ArrowLeft size={15} /> VOLTAR AO PAINEL</Link>
+    <div className="setup-heading"><span className="section-index">{postStudyMode ? 'REVISÃO APÓS O ESTUDO' : 'CONFIGURAÇÃO / SIMULADO'}</span><h1>{postStudyMode ? 'Simulado da apostila' : subject.title}<span>.</span></h1><p>{postStudyMode ? 'Uma avaliação exclusiva deste material. Faça depois de concluir sua leitura.' : 'Defina o modelo e o tamanho da prova antes de iniciar.'}</p></div>
+    {error && <div className="notice notice-error">{error}</div>}
+    <div className="setup-layout">
+      <div className="setup-main">
+        <section className="setup-block"><div className="block-heading"><span>01</span><div><h2>{postStudyMode ? 'Avaliação exclusiva da apostila' : 'Escolha o modelo'}</h2><p>{postStudyMode ? 'Prova fixa de revisão, igual para todos os alunos.' : 'Cada modelo possui uma sequência fixa de questões.'}</p></div></div>
+          <div className="model-grid">{(postStudyMode ? [90] : [1, 2, 3]).map((number) => {
+            const model = models.find((item) => item.model_number === number);
+            const active = model?.id === modelId;
+            return <button key={number} className={`model-card ${active ? 'selected' : ''} ${!model ? 'disabled' : ''}`} disabled={!model} onClick={() => model && setModelId(model.id)}>
+              <span className="model-code">{postStudyMode ? 'PÓS-ESTUDO' : `MODELO 0${number}`}</span><strong>{model ? model.title : 'Em preparação'}</strong><small>{model ? `${counts[model.id] ?? '…'} questões publicadas` : 'Banco de questões não publicado'}</small>{active && <span className="model-check"><Check size={13} /></span>}
+            </button>;
+          })}</div>
+        </section>
+        <section className="setup-block"><div className="block-heading"><span>02</span><div><h2>Quantidade de questões</h2><p>Todos os participantes recebem as mesmas questões e na mesma ordem.</p></div></div>
+          <div className="size-grid">{sizes.map((size) => <button key={size} className={`size-option ${questionCount === size ? 'selected' : ''}`} disabled={size > available} onClick={() => setQuestionCount(size)}><strong>{size}</strong><small>QUESTÕES</small>{size > available && <span className="size-lock"><Lock size={11} />{available} disponíveis</span>}</button>)}</div>
+          {available < 40 && <div className="inline-hint"><FileText size={15} /> Este modelo possui {available} questões publicadas. Opções maiores serão liberadas após a revisão e publicação do restante do banco.</div>}
+        </section>
+      </div>
+      <aside className="setup-summary"><span className="section-index">RESUMO DA MISSÃO</span><h3>Pronto para começar?</h3><div className="summary-row"><span>Matéria</span><strong>{subject.title}</strong></div><div className="summary-row"><span>Modelo</span><strong>{selectedModel ? (postStudyMode ? 'Pós-estudo' : `Modelo 0${selectedModel.model_number}`) : '—'}</strong></div><div className="summary-row"><span>Questões</span><strong>{questionCount}</strong></div><div className="summary-row"><span>Tempo estimado</span><strong><Clock3 size={14} /> {duration} min</strong></div><div className="summary-rule" /><div className="summary-notice"><ShieldCheck size={17} /><p>A ordem das questões é fixa e compartilhada entre todos que realizarem esta versão.</p></div><button className="button button-primary start-button" disabled={!selectedModel || available < questionCount || busy} onClick={() => void begin()}>{busy ? 'PREPARANDO...' : 'INICIAR SIMULADO'}<ArrowRight size={17} /></button><small className="summary-foot">O cronômetro começa após a criação da tentativa. {postStudyMode ? 'Esta prova revisa os conceitos do PDF selecionado.' : ''}</small></aside>
+    </div>
+  </div>;
+}
