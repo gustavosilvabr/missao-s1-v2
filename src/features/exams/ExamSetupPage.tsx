@@ -18,7 +18,9 @@ export function ExamSetupPage() {
   const [modelId, setModelId] = useState('');
   const isFixedCfcGeneral = slug === 'cfc-geral';
   const isCfcSpecial = slug === 'cfc-geral' || slug === 'cfc-questoes-referencia';
-  const visibleSizes = isFixedCfcGeneral ? [40] : slug === 'cfc-questoes-referencia' ? [10, 15] : sizes;
+  const isTopicSubject = slug.startsWith('aap-') || slug.startsWith('cesd-');
+  const isSingleModel = isCfcSpecial || isTopicSubject;
+  const visibleSizes = isFixedCfcGeneral ? [40] : slug === 'cfc-questoes-referencia' ? [10, 15] : isTopicSubject ? [10] : sizes;
   const [questionCount, setQuestionCount] = useState(isFixedCfcGeneral ? 40 : 10);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -31,7 +33,7 @@ export function ExamSetupPage() {
       if (!active || !subjectData) return;
       setSubject(subjectData as Subject);
       let modelQuery = supabase.from('exam_models').select('*').eq('subject_id', subjectData.id).eq('status', 'published');
-      modelQuery = postStudyMode ? modelQuery.eq('model_number', 90) : modelQuery.in('model_number', isCfcSpecial ? [1] : [1, 2, 3]);
+      modelQuery = postStudyMode ? modelQuery.eq('model_number', 90) : modelQuery.in('model_number', isSingleModel ? [1] : [1, 2, 3]);
       const { data: modelData } = await modelQuery.order('model_number');
       if (!active) return;
       // A versão mais nova de cada modelo publicado substitui a anterior na tela.
@@ -51,7 +53,7 @@ export function ExamSetupPage() {
     }
     void load();
     return () => { active = false; };
-  }, [slug, postStudyMode, isCfcSpecial]);
+  }, [slug, postStudyMode, isSingleModel]);
 
   useEffect(() => {
     setQuestionCount(isFixedCfcGeneral ? 40 : 10);
@@ -81,7 +83,7 @@ export function ExamSetupPage() {
     <div className="setup-layout">
       <div className="setup-main">
         <section className="setup-block"><div className="block-heading"><span>01</span><div><h2>{postStudyMode ? 'Avaliação exclusiva da apostila' : 'Escolha o modelo'}</h2><p>{postStudyMode ? 'Prova fixa de revisão, igual para todos os alunos.' : 'Cada modelo possui uma sequência fixa de questões.'}</p></div></div>
-          <div className="model-grid">{(postStudyMode ? [90] : isCfcSpecial ? [1] : [1, 2, 3]).map((number) => {
+          <div className="model-grid">{(postStudyMode ? [90] : isSingleModel ? [1] : [1, 2, 3]).map((number) => {
             const model = models.find((item) => item.model_number === number);
             const active = model?.id === modelId;
             return <button key={number} className={`model-card ${active ? 'selected' : ''} ${!model ? 'disabled' : ''}`} disabled={!model} onClick={() => model && setModelId(model.id)}>
