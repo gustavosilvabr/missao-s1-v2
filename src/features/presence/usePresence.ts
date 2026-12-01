@@ -6,12 +6,13 @@ export function usePresence(userId?: string, displayName?: string, subjectSlug?:
   const [members, setMembers] = useState<PresenceMember[]>([]);
 
   useEffect(() => {
-    if (!supabase || !userId || !displayName) {
+    const client = supabase;
+    if (!client || !userId || !displayName) {
       setMembers([]);
       return;
     }
 
-    const channel = supabase.channel('simulado-cesd-online', {
+    const channel = client.channel('simulado-cesd-online', {
       config: { presence: { key: userId } },
     });
 
@@ -38,7 +39,7 @@ export function usePresence(userId?: string, displayName?: string, subjectSlug?:
     });
 
     return () => {
-      void supabase.removeChannel(channel);
+      void client.removeChannel(channel);
     };
   }, [userId, displayName, subjectSlug]);
 
