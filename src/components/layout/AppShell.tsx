@@ -1,4 +1,4 @@
-import ExamDrawer from "@/components/layout/ExamDrawer";
+import ExamDrawer from "./ExamDrawer";
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { BookOpenCheck, LogOut, Moon, RadioTower, Shield, Sun, UserRound } from 'lucide-react';
