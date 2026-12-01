@@ -25,7 +25,7 @@ export function DashboardPage() {
     async function load() {
       if (!supabase || !user) { setLoading(false); return; }
       const [subjectResult, attemptsResult] = await Promise.all([
-        supabase.from('subjects').select('id,slug,title,description,sort_order').eq('is_active', true).order('sort_order'),
+        supabase.from('subjects').select('id,slug,title,description,sort_order,track').eq('is_active', true).order('sort_order'),
         supabase.from('exam_attempts').select('id,correct_count,status').eq('user_id', user.id).in('status', ['completed', 'expired']),
       ]);
       if (!active) return;
@@ -65,17 +65,27 @@ export function DashboardPage() {
     </section>
 
     <section className="content-section" id="materias">
-      <div className="section-heading">
-        <div><span className="section-index">01 / MATÉRIAS</span><h2>Escolha o conteúdo</h2><p>Selecione a disciplina para acessar os modelos de simulado e acompanhar seu desempenho.</p></div>
-        <span className="section-counter">{subjects.length.toString().padStart(2, '0')} DISCIPLINAS</span>
-      </div>
-      {loading ? <div className="page-loading">Carregando matérias…</div> : <div className="subject-grid">
-        {subjects.map((subject, index) => <Link className="subject-card" key={subject.id} to={`/materias/${subject.slug}`}>
-          <div className="subject-card-top"><span className="subject-number">DISCIPLINA 0{index + 1}</span><span className="subject-icon">{index === 0 ? <ShieldCheck /> : index === 1 ? <Target /> : index === 2 ? <Medal /> : <BookOpen />}</span></div>
-          <div className="subject-card-copy"><h3>{subject.title}</h3><p>{subject.description}</p></div>
-          <div className="subject-card-bottom"><span>Abrir simulados</span><ArrowRight size={17} /></div>
-        </Link>)}
-      </div>}
+      {[
+        { track: 'CESD', label: 'CESD · CAMPO GERAL', title: 'Matérias do CESD', description: 'Conteúdo geral dos três PDFs de formação militar e segurança do trabalho.' },
+        { track: 'AAP', label: 'AAP · CAMPO TÉCNICO', title: 'Especialidade de Apoio — AAP', description: 'Simulados separados por submatéria da apostila técnica de 48 páginas.' },
+        { track: 'CFC', label: 'CFC · AVALIAÇÃO', title: 'Provas no padrão CFC', description: 'Questões de referência da prova fotografada e simulado geral com 40 questões em 2 horas.' },
+      ].map((group) => {
+        const groupSubjects = subjects.filter((subject) => subject.track === group.track);
+        if (!groupSubjects.length) return null;
+        return <div key={group.track}>
+          <div className="section-heading">
+            <div><span className="section-index">{group.label}</span><h2>{group.title}</h2><p>{group.description}</p></div>
+            <span className="section-counter">{groupSubjects.length.toString().padStart(2, '0')} DISCIPLINAS</span>
+          </div>
+          <div className="subject-grid">
+            {groupSubjects.map((subject, index) => <Link className="subject-card" key={subject.id} to={`/materias/${subject.slug}`}>
+              <div className="subject-card-top"><span className="subject-number">{group.track} · {String(index + 1).padStart(2, '0')}</span><span className="subject-icon">{group.track === 'CFC' ? <ShieldCheck /> : group.track === 'AAP' ? <BookOpen /> : index === 0 ? <ShieldCheck /> : index === 1 ? <Target /> : <Medal />}</span></div>
+              <div className="subject-card-copy"><h3>{subject.title}</h3><p>{subject.description}</p></div>
+              <div className="subject-card-bottom"><span>{subject.slug === 'cfc-geral' ? '40 questões · 120 minutos' : 'Abrir simulados'}</span><ArrowRight size={17} /></div>
+            </Link>)}
+          </div>
+        </div>;
+      })}
     </section>
 
     <section className="content-section study-section" id="apostilas">
