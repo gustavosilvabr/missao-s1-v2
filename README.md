@@ -1,26 +1,44 @@
-# simulado-cesd-2026
+# Simulado CESD / CFC 2026
 
-Plataforma web de simulados para o Curso de Especialização de Soldados (CESD). React + TypeScript + Vite + Supabase + GSAP.
+Plataforma web de estudo e simulados para o Curso de Especialização de Soldados e o Curso de Formação de Cabos da Força Aérea Brasileira.
+
+**Tecnologia:** React, TypeScript, Vite, Supabase Auth/Postgres/Realtime e Vercel.
 
 ## Funcionalidades
 
-- Cadastro/login via Supabase Auth e sessão persistente no navegador.
-- Quatro disciplinas correspondentes aos PDFs enviados.
-- Modelos gerais 1, 2 e 3 (Modelos 2 e 3 aguardam questões revisadas).
-- Uma avaliação pós-estudo independente para cada PDF, acessível pelo painel.
-- Questões objetivas A–D, ordem fixa por versão e igual para todos os alunos.
-- Cronômetro validado no servidor; finalizar, abandonar, reiniciar e voltar ao painel.
-- Correção após finalização, com gabarito, explicação e referência à página da apostila.
-- Ranking acumulado por matéria e placar da mesma prova.
-- Presença em tempo real via Supabase Realtime Presence.
+- Cadastro e login de alunos.
+- Quatro disciplinas baseadas nas apostilas de estudo.
+- Três modelos gerais por disciplina (Modelos 01, 02 e 03).
+- Simulado pós-estudo separado para cada apostila.
+- Avaliações com 10, 15, 20, 30 ou 40 questões, conforme o modelo.
+- Cronômetro, salvamento de respostas e correção após finalizar.
+- Gabarito por questão, explicação e indicação da página de origem.
+- Ranking por matéria e placar da mesma prova.
+- Tema claro/escuro e layout responsivo para computador, tablet e celular.
 
-## Bancos de questões
+## Banco de questões publicado
 
-No projeto Supabase online existem oito provas publicadas, totalizando 80 questões: Modelo 1 (10 por disciplina) e pós-estudo (10 por PDF) para as quatro matérias. O pós-estudo usa o modelo interno `90`, separado dos Modelos 1–3.
+O Supabase de produção contém **16 avaliações ativas**:
 
-As opções de 15, 20, 30 e 40 questões permanecem bloqueadas até que cada versão tenha a quantidade correspondente de questões revisadas e publicadas. Modelos 2 e 3 estão em rascunho.
+| Tipo | Quantidade | Questões por avaliação |
+|---|---:|---:|
+| Modelo 01 | 4 | 40 |
+| Modelo 02 | 4 | 40 |
+| Modelo 03 | 4 | 40 |
+| Pós-estudo (uma por PDF) | 4 | 10 |
 
-As questões são originais e foram elaboradas a partir dos conceitos das apostilas, com páginas de referência. Use as provas anteriores da EEAR apenas como referência de formato, não como garantia do conteúdo cobrado na avaliação CESD. O simulado AAP é apropriado somente quando a especialidade da turma corresponde ao escopo do PDF de Apoio.
+São 520 vínculos questão/prova nas avaliações ativas. Foram acrescentadas 160 questões autorais novas (40 por matéria), com quatro alternativas, gabarito privado, explicação e referência às apostilas.
+
+A versão mais recente do Modelo 01 é a versão 2. A versão 1 permanece publicada para preservar o histórico de tentativas anteriores. A interface seleciona automaticamente a versão mais recente de cada modelo.
+
+### Matérias e fontes
+
+- **Ética Profissional Militar:** Apostila CESD 2024, páginas 7–12.
+- **Higiene e Segurança do Trabalho:** Apostila CESD 2024, páginas 7–20.
+- **Legislação Militar e Doutrina:** Apostila CESD 2024, páginas 8–36.
+- **Campo Técnico AAP:** Apostila CFC e CESD — Campo Técnico Especializado, de 30/09/2026, páginas 6–43.
+
+As questões são autorais, construídas a partir dos conceitos e da terminologia das apostilas; não são reprodução de um caderno oficial da prova CFC. O conteúdo deve ser revisado pelo instrutor responsável antes de ser tratado como avaliação oficial.
 
 ## Desenvolvimento local
 
@@ -33,12 +51,8 @@ npm run dev
 
 ## Supabase
 
-Para recriar o banco, execute as migrações em ordem: `0001_initial_schema.sql`, `0002_seed_model_01_pilot.sql`, `0003_post_study_exams.sql`, `0004_guard_published_content.sql` e `0005_security_hardening.sql`. Consulte `docs/INTEGRACAO.md`.
+Execute as migrações na ordem indicada no diretório `supabase/migrations`. A migração `0006_publish_models_02_03_extended_banks.sql` cadastra e publica os três modelos gerais com bancos completos de 40 questões por matéria e mantém os gabaritos no schema privado.
 
 ## Vercel
 
-Framework Vite; build `npm run build`; output `dist`. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` nas variáveis de ambiente do projeto. O `vercel.json` contém rewrite de SPA.
-
-## Créditos
-
-**GUSTAVO PEREIRA DA SILVA — SOLDADO DA FORÇA AÉREA BRASILEIRA E PROGRAMADOR FULL-STACK.**
+Framework Vite; build `npm run build`; output `dist`. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` nas variáveis de ambiente do projeto. O `vercel.json` contém rewrite para SPA.
