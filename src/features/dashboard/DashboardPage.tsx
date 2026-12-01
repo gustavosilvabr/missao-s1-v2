@@ -12,6 +12,12 @@ const studyExams = [
   { slug: 'campo-tecnico-aap', title: 'Campo Técnico AAP', source: 'Apostila de Apoio · 2026', detail: 'Conhecimentos de apoio operacional, logística, manutenção e serviços de suporte.', code: 'PDF 06' },
 ];
 
+const trackGroups = [
+  { track: 'CFC' as const, label: 'CFC · AVALIAÇÃO', shortLabel: 'CFC — Prova geral', title: 'Provas no padrão CFC', description: 'Questões de referência da prova fotografada e simulado geral com 40 questões em 2 horas.' },
+  { track: 'AAP' as const, label: 'AAP · CAMPO TÉCNICO', shortLabel: 'AAP — Campo técnico', title: 'Especialidade de Apoio — AAP', description: 'Simulados separados por submatéria da apostila técnica de 48 páginas.' },
+  { track: 'CESD' as const, label: 'CESD · CAMPO GERAL', shortLabel: 'CESD — Campo geral', title: 'Matérias do CESD', description: 'Simulados separados por submatéria nos PDFs de DICA, Higiene e Segurança do Trabalho e Legislação Militar.' },
+];
+
 export function DashboardPage() {
   const { user } = useAuth();
   const { online } = useOutletContext<{ online: PresenceMember[] }>();
@@ -19,6 +25,7 @@ export function DashboardPage() {
   const [completed, setCompleted] = useState(0);
   const [totalCorrect, setTotalCorrect] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [activeTrack, setActiveTrack] = useState<'CFC' | 'AAP' | 'CESD'>('CFC');
 
   useEffect(() => {
     let active = true;
@@ -65,11 +72,20 @@ export function DashboardPage() {
     </section>
 
     <section className="content-section" id="materias">
-      {loading ? <div className="page-loading">Carregando matérias…</div> : [
-        { track: 'CESD', label: 'CESD · CAMPO GERAL', title: 'Matérias do CESD', description: 'Simulados separados por submatéria nos PDFs de DICA, Higiene e Segurança do Trabalho e Legislação Militar.' },
-        { track: 'AAP', label: 'AAP · CAMPO TÉCNICO', title: 'Especialidade de Apoio — AAP', description: 'Simulados separados por submatéria da apostila técnica de 48 páginas.' },
-        { track: 'CFC', label: 'CFC · AVALIAÇÃO', title: 'Provas no padrão CFC', description: 'Questões de referência da prova fotografada e simulado geral com 40 questões em 2 horas.' },
-      ].map((group) => {
+      <div className="track-tabs" role="tablist" aria-label="Selecionar área de estudo">
+        {trackGroups.map((group) => <button
+          key={group.track}
+          type="button"
+          role="tab"
+          aria-selected={activeTrack === group.track}
+          className={`track-tab ${activeTrack === group.track ? 'active' : ''}`}
+          onClick={() => setActiveTrack(group.track)}
+        >
+          <span>{group.shortLabel}</span>
+          <small>{subjects.filter((subject) => subject.track === group.track).length.toString().padStart(2, '0')}</small>
+        </button>)}
+      </div>
+      {loading ? <div className="page-loading">Carregando matérias…</div> : trackGroups.filter((group) => group.track === activeTrack).map((group) => {
         const groupSubjects = subjects.filter((subject) => subject.track === group.track);
         if (!groupSubjects.length) return null;
         return <div key={group.track}>
