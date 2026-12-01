@@ -20,7 +20,7 @@ export function ExamSetupPage() {
   const isCfcSpecial = slug === 'cfc-geral' || slug === 'cfc-questoes-referencia';
   const isTopicSubject = slug.startsWith('aap-') || slug.startsWith('cesd-');
   const isSingleModel = isCfcSpecial || isTopicSubject;
-  const visibleSizes = isFixedCfcGeneral ? [10, 20, 30] : slug === 'cfc-questoes-referencia' ? [10, 15] : isTopicSubject ? [10] : sizes;
+  const visibleSizes = sizes.filter((size) => size <= available);
   const [questionCount, setQuestionCount] = useState(isFixedCfcGeneral ? 40 : 10);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -93,7 +93,7 @@ export function ExamSetupPage() {
         </section>
         <section className="setup-block"><div className="block-heading"><span>02</span><div><h2>Quantidade de questões</h2><p>Escolha o tamanho da avaliação. Os tamanhos disponíveis dependem do banco publicado neste modelo.</p></div></div>
           <div className="size-grid">{visibleSizes.map((size) => <button key={size} className={`size-option ${questionCount === size ? 'selected' : ''}`} disabled={size > available} onClick={() => setQuestionCount(size)}><strong>{size}</strong><small>QUESTÕES</small>{size > available && <span className="size-lock"><Lock size={11} />{available} disponíveis</span>}</button>)}</div>
-          <div className="inline-hint"><FileText size={15} /> {isFixedCfcGeneral ? 'Prova fixa: 40 questões e 120 minutos, abrangendo os quatro PDFs.' : isCfcSpecial ? `${available} questões de referência publicadas. O conjunto disponível pode ser feito em blocos de 10 questões.` : `${available} questões publicadas neste modelo. As opções de 10, 15, 20, 30 e 40 questões ficam disponíveis conforme o total do banco.`}</div>
+          <div className="inline-hint"><FileText size={15} /> {isFixedCfcGeneral ? 'Prova geral CFC: 40 questões correspondem a 120 minutos; os demais tamanhos são calculados conforme o banco publicado.' : isCfcSpecial ? `${available} questões de referência publicadas. Os tamanhos exibidos acompanham o total disponível neste banco.` : `${available} questões publicadas neste modelo. As opções de 10, 15, 20, 30 e 40 questões ficam disponíveis conforme o total do banco.`}</div>
         </section>
       </div>
       <aside className="setup-summary"><span className="section-index">RESUMO DA PROVA</span><h3>Pronto para começar?</h3><div className="summary-row"><span>Matéria</span><strong>{subject.title}</strong></div><div className="summary-row"><span>Modelo</span><strong>{selectedModel ? (postStudyMode ? 'Pós-estudo' : `Modelo 0${selectedModel.model_number}`) : '—'}</strong></div><div className="summary-row"><span>Questões</span><strong>{questionCount}</strong></div><div className="summary-row"><span>{isFixedCfcGeneral ? 'Duração da prova' : 'Tempo estimado'}</span><strong><Clock3 size={14} /> {duration} min</strong></div><div className="summary-rule" /><div className="summary-notice"><ShieldCheck size={17} /><p>A ordem das questões é fixa e compartilhada entre todos que realizarem esta versão.</p></div><button className="button button-primary start-button" disabled={!selectedModel || available < questionCount || busy} onClick={() => void begin()}>{busy ? 'PREPARANDO...' : 'INICIAR SIMULADO'}<ArrowRight size={17} /></button><small className="summary-foot">O cronômetro começa após a criação da tentativa. {postStudyMode ? 'Esta avaliação revisa o material selecionado.' : 'A sequência é fixa para todos os alunos que escolhem este modelo.'}</small></aside>
