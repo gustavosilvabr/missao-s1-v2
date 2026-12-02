@@ -524,7 +524,7 @@ $function$;
 -- Ranking próprio: melhor nota de cada participante, com desempate pelo menor tempo.
 create or replace function public.get_final_integrated_leaderboard()
 returns table (
-  position bigint,
+  "position" bigint,
   user_id uuid,
   display_name text,
   correct_count integer,
