@@ -81,9 +81,10 @@ export function ExamSetupPage() {
   }, [slug, isFixedCfcGeneral]);
 
   const selectedModel = models.find((model) => model.id === modelId);
-  const modelTwoStatus = modelId ? modelTwoAvailability[modelId] : undefined;
+  const modelTwoModel = models.find((model) => model.model_number === 2);
+  const modelTwoStatus = modelTwoModel ? modelTwoAvailability[modelTwoModel.id] : undefined;
   const available = selectedModel?.model_number === 2
-    ? (modelTwoStatus?.available_count ?? 0)
+    ? (modelTwoAvailability[modelId]?.available_count ?? 0)
     : (counts[modelId] ?? 0);
   const visibleSizes = sizes.filter((size) => size <= available);
   const duration = useMemo(
