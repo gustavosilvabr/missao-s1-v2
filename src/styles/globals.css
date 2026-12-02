@@ -545,3 +545,71 @@ h1, h2, h3, strong { letter-spacing: -.02em; }
 @media (max-width: 380px) {
   .final-ranking-columns { grid-template-columns:1fr; }
 }
+
+/* Simulado dos Audazes — 100 questões e pausa persistente */
+.audazes-challenge {
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);
+  gap:22px;
+  align-items:stretch;
+  margin-top:16px;
+  padding:clamp(22px,3vw,34px);
+  border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));
+  border-radius:var(--radius-lg);
+  background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface));
+  box-shadow:var(--shadow-sm);
+}
+.audazes-challenge-main,.audazes-challenge-aside { min-width:0; }
+.audazes-eyebrow { display:flex; align-items:center; gap:8px; color:var(--accent); font-size:10px; font-weight:900; letter-spacing:.13em; }
+.audazes-challenge h2 { margin:12px 0 10px; color:var(--text); font-size:clamp(27px,3.4vw,39px); line-height:1.05; letter-spacing:-.045em; }
+.audazes-challenge h2 em { color:var(--accent); font-style:normal; }
+.audazes-challenge-main > p { max-width:680px; margin:0 0 16px; color:var(--muted); font-size:13px; }
+.audazes-facts { display:flex; align-items:center; flex-wrap:wrap; gap:8px 11px; margin:0 0 19px; color:var(--muted); font-size:9px; font-weight:850; letter-spacing:.065em; }
+.audazes-facts i { width:3px; height:3px; border-radius:50%; background:var(--subtle); }
+.audazes-start-button { min-height:50px; padding:0 19px; font-size:11px; letter-spacing:.025em; }
+.audazes-error { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:11px; }
+.audazes-challenge-aside { display:flex; flex-direction:column; justify-content:center; gap:11px; padding:19px; border:1px solid var(--border); border-radius:11px; background:var(--surface); }
+.audazes-open-label { color:var(--accent); font-size:9px; font-weight:900; letter-spacing:.1em; }
+.audazes-challenge-aside > strong { color:var(--text); font-size:19px; line-height:1.25; }
+.audazes-challenge-aside > p { margin:0; color:var(--muted); font-size:11px; }
+.audazes-progress { height:7px; overflow:hidden; border-radius:9px; background:var(--surface-muted); }
+.audazes-progress span { display:block; height:100%; border-radius:inherit; background:var(--accent); transition:width .2s ease; }
+.audazes-progress-caption { color:var(--muted); font-size:10px; font-weight:650; }
+.audazes-resume-button { width:100%; min-height:44px; font-size:10px; }
+.audazes-save-note { display:flex; align-items:flex-start; gap:8px; padding-top:10px; margin-top:2px; border-top:1px solid var(--border); color:var(--muted); font-size:10px; line-height:1.5; }
+.audazes-save-note svg { flex:0 0 auto; color:var(--success); }
+.audazes-disclaimer { grid-column:1/-1; margin:0; padding-top:11px; border-top:1px solid var(--border); color:var(--muted); font-size:10px; }
+.audazes-exam-header { flex-wrap:wrap; }
+.audazes-header-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin-left:auto; }
+.audazes-pause-cta,.audazes-finish-cta { min-height:46px; font-size:10px; }
+.audazes-pause-cta { border-color:color-mix(in srgb,var(--accent) 45%,var(--border)); color:var(--accent); }
+.audazes-rail-pause,.audazes-rail-finish { width:100%; justify-content:center; min-height:43px; margin:7px 0; border:1px solid var(--border); border-radius:7px; font-size:10px; font-weight:850; }
+.audazes-rail-pause { color:var(--accent); border-color:color-mix(in srgb,var(--accent) 35%,var(--border)); background:color-mix(in srgb,var(--accent) 8%,var(--surface)); }
+.audazes-rail-finish { color:#fff; border-color:var(--primary); background:var(--primary); }
+.audazes-paused-screen { display:flex; min-height:60vh; flex-direction:column; align-items:center; justify-content:center; gap:14px; max-width:620px; margin:0 auto; padding:clamp(22px,5vw,48px); border:1px solid var(--border); border-radius:14px; background:var(--surface); text-align:center; }
+.audazes-paused-icon { display:grid; place-items:center; width:66px; height:66px; border-radius:16px; background:var(--primary-soft); color:var(--primary); }
+.audazes-paused-screen h1 { margin:0; font-size:clamp(26px,4vw,36px); }
+.audazes-paused-screen > p { max-width:480px; margin:0; color:var(--muted); font-size:13px; }
+.audazes-paused-progress { display:flex; width:100%; justify-content:space-between; gap:12px; padding:13px 15px; border:1px solid var(--border); border-radius:8px; background:var(--surface-soft); color:var(--muted); font-size:11px; }
+.audazes-paused-progress strong { color:var(--text); }
+.audazes-resume-large { width:min(100%,390px); min-height:54px; font-size:12px; }
+@media (max-width: 920px) {
+  .audazes-challenge { grid-template-columns:1fr; }
+  .audazes-challenge-aside { padding:16px; }
+  .audazes-exam-header .timer-box { margin-left:auto; }
+}
+@media (max-width: 680px) {
+  .audazes-challenge { gap:14px; padding:16px; }
+  .audazes-challenge h2 { font-size:29px; }
+  .audazes-challenge-main > p { font-size:12px; }
+  .audazes-facts { gap:7px 8px; font-size:8px; }
+  .audazes-start-button { width:100%; min-height:52px; padding:0 10px; font-size:10px; }
+  .audazes-challenge-aside { padding:13px; }
+  .audazes-exam-header { align-items:stretch; }
+  .audazes-exam-header > div:first-child { width:100%; }
+  .audazes-header-actions { width:100%; margin:0; display:grid; grid-template-columns:1fr; }
+  .audazes-pause-cta,.audazes-finish-cta { width:100%; min-height:48px; }
+  .audazes-exam-header .timer-box { width:100%; justify-content:space-between; margin:0; }
+  .audazes-paused-screen { min-height:48vh; padding:24px 16px; }
+  .audazes-paused-progress { flex-direction:column; align-items:center; }
+}

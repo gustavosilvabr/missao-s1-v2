@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
-import { AlertTriangle, ArrowRight, BookOpen, Clock3, Medal, PlayCircle, RadioTower, ShieldAlert, ShieldCheck, Target, Trophy } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BookOpen, Clock3, Flame, Medal, PlayCircle, RadioTower, ShieldAlert, ShieldCheck, Target, Trophy } from 'lucide-react';
 import { supabase } from '../../lib/supabase/client';
 import { useAuth } from '../auth/AuthProvider';
-import { loadFinalIntegratedLeaderboard, startIntegratedFinalExam } from '../exams/exam.service';
+import { loadFinalIntegratedLeaderboard, resumeAudazesExam, startAudazesExam, startIntegratedFinalExam } from '../exams/exam.service';
 import type { FinalIntegratedRankRow } from '../exams/exam.service';
 import type { Subject, PresenceMember } from '../../types/app';
 
@@ -41,6 +41,10 @@ export function DashboardPage() {
   const [rankingLoading, setRankingLoading] = useState(true);
   const [finalBusy, setFinalBusy] = useState(false);
   const [finalError, setFinalError] = useState('');
+  const [audazesAttempt, setAudazesAttempt] = useState<any>(null);
+  const [audazesBusy, setAudazesBusy] = useState(false);
+  const [audazesError, setAudazesError] = useState('');
+  const [audazesResumeBusy, setAudazesResumeBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -50,10 +54,17 @@ export function DashboardPage() {
         setRankingLoading(false);
         return;
       }
-      const [subjectResult, attemptsResult, finalRankingResult] = await Promise.all([
+      const [subjectResult, attemptsResult, finalRankingResult, audazesResult] = await Promise.all([
         supabase.from('subjects').select('id,slug,title,description,sort_order,track').eq('is_active', true).order('sort_order'),
         supabase.from('exam_attempts').select('id,correct_count,status').eq('user_id', user.id).in('status', ['completed', 'expired']),
         loadFinalIntegratedLeaderboard().catch(() => []),
+        supabase.from('exam_attempts')
+          .select('id,status,question_count,current_position,paused_remaining_seconds,created_at,attempt_answers(question_id,selected_option)')
+          .eq('user_id', user.id)
+          .eq('question_count', 100)
+          .in('status', ['in_progress', 'paused'])
+          .order('created_at', { ascending: false })
+          .limit(1),
       ]);
       if (!active) return;
       if (!subjectResult.error) setSubjects((subjectResult.data ?? []) as Subject[]);
@@ -63,6 +74,7 @@ export function DashboardPage() {
         setTotalCorrect(list.reduce((sum, item) => sum + item.correct_count, 0));
       }
       setFinalRanking(finalRankingResult);
+      if (!audazesResult.error) setAudazesAttempt(audazesResult.data?.[0] ?? null);
       setLoading(false);
       setRankingLoading(false);
     }
@@ -80,6 +92,38 @@ export function DashboardPage() {
       setFinalError(err instanceof Error ? err.message : 'Não foi possível iniciar o Simulado Final.');
     } finally {
       setFinalBusy(false);
+    }
+  }
+
+  async function continueAudazesExam() {
+    if (!audazesAttempt) return;
+    setAudazesResumeBusy(true);
+    setAudazesError('');
+    try {
+      await resumeAudazesExam(audazesAttempt.id);
+      navigate('/simulado/' + audazesAttempt.id);
+    } catch (err) {
+      setAudazesError(err instanceof Error ? err.message : 'Não foi possível retomar o desafio.');
+    } finally {
+      setAudazesResumeBusy(false);
+    }
+  }
+
+  async function beginAudazesExam() {
+    if (audazesAttempt) {
+      await continueAudazesExam();
+      return;
+    }
+    setAudazesBusy(true);
+    setAudazesError('');
+    try {
+      const attempt = await startAudazesExam();
+      if (attempt.status === 'paused') await resumeAudazesExam(attempt.attempt_id);
+      navigate('/simulado/' + attempt.attempt_id);
+    } catch (err) {
+      setAudazesError(err instanceof Error ? err.message : 'Não foi possível iniciar o desafio dos Audazes.');
+    } finally {
+      setAudazesBusy(false);
     }
   }
 
@@ -134,6 +178,47 @@ export function DashboardPage() {
         <strong>AMANHÃ TODO MUNDO JÁ TÁ APROVADO!</strong>
         <span className="final-motivation-faith">FÉ! 🙏🔥</span>
       </div>
+    </section>
+
+    <section className="audazes-challenge" aria-label="Simulado dos Audazes com 100 questões">
+      <div className="audazes-challenge-main">
+        <div className="audazes-eyebrow"><Flame size={17} /> SOMENTE PARA OS AUDAZES</div>
+        <h2>O DESAFIO DOS <em>100.</em></h2>
+        <p>Uma prova extensa e integrada para quem quer testar a preparação de verdade. São 100 questões variadas, com conceitos e assuntos dos materiais CESD e AAP.</p>
+        <div className="audazes-facts">
+          <span>100 QUESTÕES</span><i />
+          <span>2H30 DE PROVA</span><i />
+          <span>50 CESD + 50 AAP</span><i />
+          <span>23 GRUPOS DE CONTEÚDO</span>
+        </div>
+        <button className="button button-primary audazes-start-button" type="button" onClick={() => void beginAudazesExam()} disabled={audazesBusy || audazesResumeBusy}>
+          <Flame size={18} />
+          {audazesBusy ? 'PREPARANDO O DESAFIO...' : audazesResumeBusy ? 'RETOMANDO A PROVA...' : audazesAttempt ? 'RETOMAR MEU DESAFIO' : 'ACEITAR O DESAFIO — 100 QUESTÕES'}
+          <ArrowRight size={17} />
+        </button>
+        {audazesError && <div className="notice notice-error audazes-error"><AlertTriangle size={15} />{audazesError}</div>}
+      </div>
+      <aside className="audazes-challenge-aside">
+        {audazesAttempt ? (
+          <>
+            <span className="audazes-open-label">{audazesAttempt.status === 'paused' ? 'PROVA PAUSADA · TEMPO CONGELADO' : 'PROVA EM ANDAMENTO · RETOME LOGO'}</span>
+            <strong>Questão {audazesAttempt.current_position ?? 1} de 100</strong>
+            <div className="audazes-progress"><span style={{ width: (((audazesAttempt.attempt_answers ?? []).filter((answer: any) => answer.selected_option).length / 100) * 100) + '%' }} /></div>
+            <span className="audazes-progress-caption">{(audazesAttempt.attempt_answers ?? []).filter((answer: any) => answer.selected_option).length} de 100 respondidas</span>
+            <button className="button button-secondary audazes-resume-button" type="button" onClick={() => void continueAudazesExam()} disabled={audazesResumeBusy || audazesBusy}>
+              <PlayCircle size={17} /> {audazesResumeBusy ? 'CARREGANDO...' : 'RETOMAR DE ONDE PAREI'}
+            </button>
+          </>
+        ) : (
+          <>
+            <span className="audazes-open-label">UM DESAFIO COMPLETO</span>
+            <strong>Todos os principais grupos CESD e AAP em uma só prova.</strong>
+            <p>A seleção varia a cada tentativa e prioriza conceitos diferentes para ampliar sua revisão.</p>
+          </>
+        )}
+        <div className="audazes-save-note"><ShieldCheck size={15} /> Você pode pausar, sair e voltar depois. O cronômetro e a questão atual ficam salvos.</div>
+      </aside>
+      <p className="audazes-disclaimer">As questões são elaboradas a partir dos tópicos dos PDFs e apostilas. Não há garantia de que as mesmas questões apareçam na avaliação oficial.</p>
     </section>
 
     <section className="stats-strip" aria-label="Resumo da atividade">

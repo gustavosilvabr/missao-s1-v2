@@ -42,6 +42,48 @@ export async function startIntegratedFinalExam() {
   return data as { attempt_id: string; exam_model_id: string; question_count: number; duration_minutes: number; started_at: string; expires_at: string };
 }
 
+export async function startAudazesExam() {
+  const client = requireClient();
+  const { data, error } = await client.rpc('start_audazes_exam');
+  if (error) throw error;
+  return data as {
+    attempt_id: string;
+    exam_model_id: string;
+    question_count: number;
+    duration_minutes: number;
+    started_at: string;
+    status: 'in_progress' | 'paused';
+    current_position: number;
+    paused_remaining_seconds: number | null;
+    existing_attempt: boolean;
+  };
+}
+
+export async function pauseAudazesExam(attemptId: string, currentPosition: number) {
+  const client = requireClient();
+  const { data, error } = await client.rpc('pause_audazes_exam', {
+    p_attempt_id: attemptId,
+    p_current_position: currentPosition,
+  });
+  if (error) throw error;
+  return data as { status: 'paused' | 'completed' | 'expired'; remaining_seconds?: number; current_position?: number };
+}
+
+export async function resumeAudazesExam(attemptId: string) {
+  const client = requireClient();
+  const { data, error } = await client.rpc('resume_audazes_exam', {
+    p_attempt_id: attemptId,
+  });
+  if (error) throw error;
+  return data as {
+    status: 'in_progress';
+    started_at: string;
+    duration_minutes: number;
+    remaining_seconds: number;
+    current_position: number;
+  };
+}
+
 export type FinalIntegratedRankRow = {
   position: number;
   user_id: string;
@@ -63,7 +105,7 @@ export async function loadExam(attemptId: string) {
   const client = requireClient();
   const { data: attempt, error: attemptError } = await client
     .from('exam_attempts')
-    .select('id, exam_model_id, question_count, duration_minutes, started_at, status, attempt_answers(question_id, selected_option)')
+    .select('id, exam_model_id, question_count, duration_minutes, started_at, status, current_position, paused_remaining_seconds, paused_at, attempt_answers(question_id, selected_option)')
     .eq('id', attemptId)
     .single();
   if (attemptError) throw attemptError;
