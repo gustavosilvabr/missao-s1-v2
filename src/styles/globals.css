@@ -467,3 +467,149 @@ h1, h2, h3, strong { letter-spacing: -.02em; }
 .exam-drawer-link svg{flex:0 0 auto;color:#f87d0b}
 .exam-drawer-footer{padding:15px 24px;border-top:1px solid var(--border,rgba(255,255,255,.1));color:var(--muted-foreground,#999);font-size:11px;line-height:1.5}
 @media(max-width:640px){.exam-drawer-trigger{top:auto;right:16px;bottom:18px;padding:12px 15px;box-shadow:0 8px 24px rgba(0,0,0,.3)}.exam-drawer-header{padding:20px 18px 16px}.exam-drawer-search{margin:14px 18px 6px}.exam-drawer-content{padding-left:18px;padding-right:18px}.exam-drawer-footer{padding-left:18px;padding-right:18px}}
+
+
+/* Simulado Final Integrado — CESD + AAP */
+.final-integrated-hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+  align-items: stretch;
+  gap: 20px 26px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.final-hero-main { min-width: 0; }
+.final-heading-line { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:15px; }
+.final-kicker { color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.1em; }
+.final-live-label { display:inline-flex; align-items:center; gap:7px; color:var(--success); font-size:9px; font-weight:800; letter-spacing:.08em; }
+.final-live-label i { width:7px; height:7px; border-radius:50%; background:var(--success); box-shadow:0 0 0 4px color-mix(in srgb,var(--success) 14%,transparent); }
+.final-hero-main h1 { margin:13px 0 12px; color:var(--text); font-size:clamp(30px,3.8vw,43px); line-height:1.05; font-weight:800; letter-spacing:-.045em; }
+.final-hero-main h1 em { color:var(--primary); font-style:normal; }
+.final-hero-main > p { max-width:650px; margin:0 0 20px; color:var(--muted); font-size:13px; }
+.final-start-button { min-height:47px; gap:10px; padding:0 17px; font-size:11px; }
+.final-coverage-line { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:17px; color:var(--muted); font-size:9px; font-weight:800; letter-spacing:.08em; }
+.final-coverage-line i { width:3px; height:3px; border-radius:50%; background:var(--subtle); }
+.final-start-error { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:11px; }
+.final-ranking-card { min-width:0; padding:18px; border:1px solid var(--border); border-radius:12px; background:var(--primary-soft); }
+.final-ranking-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.final-ranking-heading h2 { display:flex; align-items:center; gap:8px; margin:5px 0 0; color:var(--text); font-size:15px; }
+.final-ranking-heading h2 svg { color:var(--primary); }
+.final-ranking-count { display:grid; place-items:center; min-width:45px; height:32px; padding:0 8px; border-radius:7px; background:var(--surface); color:var(--primary); font-size:11px; font-weight:800; }
+.final-ranking-card > p { margin:9px 0 13px; color:var(--muted); font-size:11px; }
+.final-ranking-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.final-ranking-column { min-width:0; }
+.final-rank-row { display:grid; grid-template-columns:25px minmax(0,1fr) auto; align-items:center; gap:6px; min-height:31px; border-top:1px solid color-mix(in srgb,var(--border) 80%,transparent); }
+.final-rank-position { color:var(--muted); font-size:9px; font-weight:800; font-variant-numeric:tabular-nums; }
+.final-rank-name { overflow:hidden; color:var(--text); text-overflow:ellipsis; white-space:nowrap; font-size:10px; font-weight:600; }
+.final-rank-row strong { color:var(--primary); font-size:10px; font-variant-numeric:tabular-nums; }
+.final-rank-row.podium .final-rank-position { color:var(--accent); }
+.final-rank-row.podium .final-rank-name { font-weight:800; }
+.final-ranking-empty { display:flex; min-height:110px; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:15px; border:1px dashed var(--border); border-radius:8px; color:var(--muted); text-align:center; font-size:11px; }
+.final-ranking-empty svg { color:var(--primary); }
+.final-ranking-empty strong { color:var(--text); font-size:12px; }
+.final-ranking-legend { display:flex; align-items:center; gap:7px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); color:var(--muted); font-size:9px; }
+.final-ranking-legend svg { color:var(--primary); }
+.final-notes-grid { grid-column:1; display:grid; gap:10px; }
+.final-disclaimer, .final-model-note { display:flex; align-items:flex-start; gap:11px; padding:13px 14px; border-radius:9px; }
+.final-disclaimer { border:1px solid color-mix(in srgb,#D69B35 55%,var(--border)); background:color-mix(in srgb,#D69B35 9%,var(--surface)); }
+.final-model-note { border:1px solid var(--border); background:var(--surface-soft); }
+.final-note-icon { flex:0 0 30px; display:grid; place-items:center; width:30px; height:30px; border-radius:7px; background:var(--surface); color:var(--primary); }
+.final-disclaimer .final-note-icon { color:#C58B22; }
+.final-disclaimer strong, .final-model-note strong { display:block; margin:0 0 4px; color:var(--text); font-size:10px; line-height:1.4; font-weight:900; letter-spacing:.035em; }
+.final-disclaimer p, .final-model-note p { margin:0; color:var(--muted); font-size:10px; line-height:1.5; }
+.final-motivation { grid-column:1/-1; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 17px; padding:16px 18px; border:1px solid color-mix(in srgb,var(--success) 30%,var(--border)); border-radius:10px; background:color-mix(in srgb,var(--success) 10%,var(--surface)); text-align:center; }
+.final-motivation-overline { width:100%; color:var(--success); font-size:9px; font-weight:900; letter-spacing:.16em; }
+.final-motivation strong { color:var(--text); font-size:clamp(19px,2.6vw,29px); line-height:1.1; font-weight:950; letter-spacing:-.035em; }
+.final-motivation-faith { color:var(--success); font-size:20px; font-weight:900; white-space:nowrap; }
+.model-two-hint { margin-top:12px; }
+.model-two-hint svg { flex:0 0 auto; }
+@media (max-width: 920px) {
+  .final-integrated-hero { grid-template-columns:1fr; }
+  .final-hero-main, .final-ranking-card, .final-notes-grid, .final-motivation { grid-column:1; }
+}
+@media (max-width: 680px) {
+  .final-integrated-hero { gap:14px; padding:15px; }
+  .final-heading-line { align-items:flex-start; }
+  .final-hero-main h1 { font-size:30px; }
+  .final-hero-main > p { font-size:12px; }
+  .final-start-button { width:100%; justify-content:center; padding:0 10px; font-size:10px; }
+  .final-ranking-card { padding:13px; }
+  .final-ranking-columns { gap:7px; }
+  .final-rank-row { grid-template-columns:21px minmax(0,1fr) auto; gap:4px; min-height:30px; }
+  .final-rank-name, .final-rank-row strong { font-size:9px; }
+  .final-disclaimer, .final-model-note { padding:11px; gap:8px; }
+  .final-disclaimer strong, .final-model-note strong { font-size:9px; }
+  .final-disclaimer p, .final-model-note p { font-size:9px; }
+  .final-motivation { gap:7px; padding:14px 10px; }
+  .final-motivation strong { font-size:20px; }
+  .final-motivation-faith { font-size:18px; }
+}
+@media (max-width: 380px) {
+  .final-ranking-columns { grid-template-columns:1fr; }
+}
+
+/* Simulado dos Audazes — 100 questões e pausa persistente */
+.audazes-challenge {
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);
+  gap:22px;
+  align-items:stretch;
+  margin-top:16px;
+  padding:clamp(22px,3vw,34px);
+  border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));
+  border-radius:var(--radius-lg);
+  background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface));
+  box-shadow:var(--shadow-sm);
+}
+.audazes-challenge-main,.audazes-challenge-aside { min-width:0; }
+.audazes-eyebrow { display:flex; align-items:center; gap:8px; color:var(--accent); font-size:10px; font-weight:900; letter-spacing:.13em; }
+.audazes-challenge h2 { margin:12px 0 10px; color:var(--text); font-size:clamp(27px,3.4vw,39px); line-height:1.05; letter-spacing:-.045em; }
+.audazes-challenge h2 em { color:var(--accent); font-style:normal; }
+.audazes-challenge-main > p { max-width:680px; margin:0 0 16px; color:var(--muted); font-size:13px; }
+.audazes-facts { display:flex; align-items:center; flex-wrap:wrap; gap:8px 11px; margin:0 0 19px; color:var(--muted); font-size:9px; font-weight:850; letter-spacing:.065em; }
+.audazes-facts i { width:3px; height:3px; border-radius:50%; background:var(--subtle); }
+.audazes-start-button { min-height:50px; padding:0 19px; font-size:11px; letter-spacing:.025em; }
+.audazes-error { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:11px; }
+.audazes-challenge-aside { display:flex; flex-direction:column; justify-content:center; gap:11px; padding:19px; border:1px solid var(--border); border-radius:11px; background:var(--surface); }
+.audazes-open-label { color:var(--accent); font-size:9px; font-weight:900; letter-spacing:.1em; }
+.audazes-challenge-aside > strong { color:var(--text); font-size:19px; line-height:1.25; }
+.audazes-challenge-aside > p { margin:0; color:var(--muted); font-size:11px; }
+.audazes-progress { height:7px; overflow:hidden; border-radius:9px; background:var(--surface-muted); }
+.audazes-progress span { display:block; height:100%; border-radius:inherit; background:var(--accent); transition:width .2s ease; }
+.audazes-progress-caption { color:var(--muted); font-size:10px; font-weight:650; }
+.audazes-resume-button { width:100%; min-height:44px; font-size:10px; }
+.audazes-save-note { display:flex; align-items:flex-start; gap:8px; padding-top:10px; margin-top:2px; border-top:1px solid var(--border); color:var(--muted); font-size:10px; line-height:1.5; }
+.audazes-save-note svg { flex:0 0 auto; color:var(--success); }
+.audazes-disclaimer { grid-column:1/-1; margin:0; padding-top:11px; border-top:1px solid var(--border); color:var(--muted); font-size:10px; }
+.audazes-exam-header { flex-wrap:wrap; }
+.audazes-header-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin-left:auto; }
+.audazes-pause-cta,.audazes-finish-cta { min-height:46px; font-size:10px; }
+.audazes-pause-cta { border-color:color-mix(in srgb,var(--accent) 45%,var(--border)); color:var(--accent); }
+.audazes-rail-pause,.audazes-rail-finish { width:100%; justify-content:center; min-height:43px; margin:7px 0; border:1px solid var(--border); border-radius:7px; font-size:10px; font-weight:850; }
+.audazes-rail-pause { color:var(--accent); border-color:color-mix(in srgb,var(--accent) 35%,var(--border)); background:color-mix(in srgb,var(--accent) 8%,var(--surface)); }
+.audazes-rail-finish { color:#fff; border-color:var(--primary); background:var(--primary); }
+.audazes-paused-screen { display:flex; min-height:60vh; flex-direction:column; align-items:center; justify-content:center; gap:14px; max-width:620px; margin:0 auto; padding:clamp(22px,5vw,48px); border:1px solid var(--border); border-radius:14px; background:var(--surface); text-align:center; }
+.audazes-paused-icon { display:grid; place-items:center; width:66px; height:66px; border-radius:16px; background:var(--primary-soft); color:var(--primary); }
+.audazes-paused-screen h1 { margin:0; font-size:clamp(26px,4vw,36px); }
+.audazes-paused-screen > p { max-width:480px; margin:0; color:var(--muted); font-size:13px; }
+.audazes-paused-progress { display:flex; width:100%; justify-content:space-between; gap:12px; padding:13px 15px; border:1px solid var(--border); border-radius:8px; background:var(--surface-soft); color:var(--muted); font-size:11px; }
+.audazes-paused-progress strong { color:var(--text); }
+.audazes-resume-large { width:min(100%,390px); min-height:54px; font-size:12px; }
+@media (max-width: 920px) {
+  .audazes-challenge { grid-template-columns:1fr; }
+  .audazes-challenge-aside { padding:16px; }
+  .audazes-exam-header .timer-box { margin-left:auto; }
+}
+@media (max-width: 680px) {
+  .audazes-challenge { gap:14px; padding:16px; }
+  .audazes-challenge h2 { font-size:29px; }
+  .audazes-challenge-main > p { font-size:12px; }
+  .audazes-facts { gap:7px 8px; font-size:8px; }
+  .audazes-start-button { width:100%; min-height:52px; padding:0 10px; font-size:10px; }
+  .audazes-challenge-aside { padding:13px; }
+  .audazes-exam-header { align-items:stretch; }
+  .audazes-exam-header > div:first-child { width:100%; }
+  .audazes-header-actions { width:100%; margin:0; display:grid; grid-template-columns:1fr; }
+  .audazes-pause-cta,.audazes-finish-cta { width:100%; min-height:48px; }
+  .audazes-exam-header .timer-box { width:100%; justify-content:space-between; margin:0; }
+  .audazes-paused-screen { min-height:48vh; padding:24px 16px; }
+  .audazes-paused-progress { flex-direction:column; align-items:center; }
+}
