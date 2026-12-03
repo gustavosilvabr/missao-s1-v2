@@ -130,15 +130,15 @@ export function DashboardPage() {
   return <div className="dashboard-page">
     <section className="dashboard-hero final-integrated-hero">
       <div className="final-hero-main">
-        <span className="eyebrow"><span className="eyebrow-line" />DESAFIO FINAL · CESD + AAP</span>
+        <span className="eyebrow"><span className="eyebrow-line" />DESAFIO FINAL · CESD + AAP + CFC</span>
         <div className="final-heading-line"><span className="final-kicker">50 QUESTÕES · TODOS OS GRUPOS DE CONTEÚDO</span><span className="final-live-label"><i /> SIMULADO GERAL</span></div>
         <h1>Faça agora o seu último<br /><em>Simulado Geral.</em></h1>
-        <p>Teste sua preparação com 50 questões variadas, distribuídas entre os tópicos dos materiais CESD e AAP. A cada tentativa, a seleção muda para ampliar sua revisão.</p>
+        <p>Teste sua preparação com 50 questões variadas: AAP, CESD e questões de referência do CFC transcritas das fotos da prova. A cada tentativa, a seleção muda para ampliar sua revisão.</p>
         <button className="button button-primary final-start-button" type="button" onClick={() => void beginFinalExam()} disabled={finalBusy}>
           <PlayCircle size={19} /> {finalBusy ? 'PREPARANDO SIMULADO...' : 'INICIAR SIMULADO — 50 QUESTÕES'} <ArrowRight size={17} />
         </button>
         {finalError && <div className="notice notice-error final-start-error"><AlertTriangle size={15} />{finalError}</div>}
-        <div className="final-coverage-line"><span>CESD</span><i /><span>AAP</span><i /><span>50 QUESTÕES</span><i /><span>RANKING TOP 20</span></div>
+        <div className="final-coverage-line"><span>20 CESD</span><i /><span>20 AAP</span><i /><span>10 CFC</span><i /><span>RANKING TOP 20</span></div>
       </div>
 
       <aside className="final-ranking-card">
@@ -184,12 +184,12 @@ export function DashboardPage() {
       <div className="audazes-challenge-main">
         <div className="audazes-eyebrow"><Flame size={17} /> SOMENTE PARA OS AUDAZES</div>
         <h2>O DESAFIO DOS <em>100.</em></h2>
-        <p>Uma prova extensa e integrada para quem quer testar a preparação de verdade. São 100 questões variadas, com conceitos e assuntos dos materiais CESD e AAP.</p>
+        <p>Uma prova extensa e integrada para quem quer testar a preparação de verdade. São 100 questões variadas: 40 AAP, 40 CESD e 20 questões de referência do CFC, incluindo itens transcritos das fotos da prova.</p>
         <div className="audazes-facts">
           <span>100 QUESTÕES</span><i />
           <span>2H30 DE PROVA</span><i />
-          <span>50 CESD + 50 AAP</span><i />
-          <span>23 GRUPOS DE CONTEÚDO</span>
+          <span>40 CESD + 40 AAP + 20 CFC</span><i />
+          <span>30 GRUPOS DE CONTEÚDO</span>
         </div>
         <button className="button button-primary audazes-start-button" type="button" onClick={() => void beginAudazesExam()} disabled={audazesBusy || audazesResumeBusy}>
           <Flame size={18} />
